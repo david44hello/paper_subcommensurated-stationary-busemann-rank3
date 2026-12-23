@@ -1,0 +1,807 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathtools,enumitem}
+\usepackage[margin=1in]{geometry}
+\dimen\footins=9.2in
+\usepackage{xcolor,eso-pic}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+\usepackage[capitalise,noabbrev,nameinlink]{cleveref}
+
+\hypersetup{
+  pdftitle={Normal and commensurated subgroups of CAT(0) groups, stationary Busemann rigidity, and flat rank three},
+  pdfauthor={Dave Goel}
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\RR}{\mathbb{R}}
+\newcommand{\ZZ}{\mathbb{Z}}
+\newcommand{\NN}{\mathbb{N}}
+\newcommand{\HH}{\mathbb{H}}
+\newcommand{\Ftwo}{F_2}
+\newcommand{\Is}{\operatorname{Is}}
+\newcommand{\Stab}{\operatorname{Stab}}
+\newcommand{\Comm}{\operatorname{Comm}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\bd}{\partial}
+\newcommand{\tits}{\partial_T}
+\newcommand{\ang}{\angle_T}
+\newcommand{\dT}{d_T}
+\newcommand{\EE}{\mathbb{E}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\PSL}{\operatorname{PSL}}
+
+\title[Normal and commensurated subgroups of $\mathrm{CAT}(0)$ groups and flat rank three]{Normal and commensurated subgroups of $\mathrm{CAT}(0)$ groups, stationary Busemann rigidity, and flat rank three}
+\author{Dave Goel}
+\subjclass[2020]{Primary 20F65, 20F67; Secondary 20E05, 51E24, 53C23, 60G50}
+\keywords{CAT(0) groups, strong Tits alternative, commensurated subgroups, normal subgroups, stationary Busemann rigidity, flat rank three, Tits boundary, random walks}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\vspace{-1.4\baselineskip}
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25561546}{December 23, 2026, 10:27 UTC}\footnotemark[1] \textperiodcentered{} \href{https://mathpreprints.org/WHJLN.ZSFBH}{mathpreprints.org/WHJLN.ZSFBH}
+\end{center}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/WHJLN.ZSFBH}{mathpreprints.org/WHJLN.ZSFBH} and \href{https://github.com/david44hello/paper_subcommensurated-stationary-busemann-rank3/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-23, 10:27 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25561546}{doi:10.5281/zenodo.25561546} (latest \href{https://doi.org/10.5281/zenodo.25561545}{25561545}) \textperiodcentered{} \href{https://github.com/david44hello/paper_subcommensurated-stationary-busemann-rank3/tree/v1}{GitHub v1} \textperiodcentered{} \href{https://mathpreprints.org/WHJLN.ZSFBH/mv1/}{mv1}
+\end{itemize}}
+\vspace{0.3\baselineskip}
+
+\begin{abstract}
+\fontsize{8.4}{9.8}\selectfont
+We advance the strong Tits alternative for subgroups of $\mathrm{CAT}(0)$ groups in three directions. First, for an arbitrary $\mathrm{CAT}(0)$ group $\Gamma$ acting geometrically on a proper $\mathrm{CAT}(0)$ space $X$ of arbitrary flat rank (not assumed geodesically complete), we prove that every subgroup $H\le\Gamma$ (not assumed finitely generated) connected to $\Gamma$---or to any convex-cocompact subgroup of $\Gamma$, such as the centralizer of a finite subset---by a finite commensurated chain $H=H_0\prec H_1\prec\dots\prec H_r$ is virtually abelian or contains a nonabelian free subgroup $\Ftwo$. In particular, every normal subgroup, every finite-subnormal subgroup, and every commensurated subgroup of any $\mathrm{CAT}(0)$ group satisfies the Tits alternative. The proof combines a nondiscrete commensurated inheritance lemma for rank-one isometries with the metric-current-free mixed-factor product reduction of \cite{MCF26} and the nondiscrete boundary alternative of \cite{WTA26} on non-rank-one factors (with a completely \cite{CLS26a,CLS26b}-free version whenever non-rank-one factors have admissible Tits components), and we show by an explicit $\PSL_2(\RR)$ example that nondiscrete inheritance fails for $s$-normal subgroups even when all conjugate intersections are unbounded. Second, we prove a metric-current-free and \cite{CLS26a,CLS26b}-free stationary Busemann rigidity theorem in arbitrary flat rank: for a minimal closed convex carrier $V\subset X$ with $\dim_{\mathrm{geom}}(\tits V)<\infty$ and no fixed point in $\bd V$, every nonatomic $\mu$-stationary probability measure $\lambda$ supported on a visually compact pairwise angularly antipodal subset $K\subset\bd X$ has nonnegative averaged Busemann drift $\kappa_\mu(\lambda)\ge 0$, with equality if and only if $b_{w,o}|_V\equiv 0$ on $\supp\lambda$ ($o\in V$), yielding an exact isometric half-line embedding $V\times[0,\infty)\hookrightarrow X$ and dropping moving-basepoint asymptotic-cone compact dimension by at least one; moreover, if $K$ has no finite $H$-orbit and $\Ftwo\not\le H$, then $\Lambda(H)\subset K^\perp$ and $\kappa_\mu(\lambda)=0$ hold automatically. Third, in flat rank at most three, this yields the strong Tits alternative for every subgroup preserving any nonempty visually compact pairwise angularly antipodal subset $K\subset\bd X$ and completely eliminates the equatorial-pole branch ($K_0\neq\emptyset$) of \cite{MCF26}, forcing $K_0=\emptyset$ and a strict global angular circumradius gap $\rho_S>\pi/2$ unconditionally. In the sole surviving regime ($K_0=\emptyset$), we exclude rank-one joining lines between support points, prove uniform positivity of asymptotic slopes and properness of the $\nu$-averaged Busemann potential $F_\nu$, establish the exact equivariant sublevel boundary and canonical midpoint for non-joined antipodal pairs, and establish a one-dimensional broken-development circle envelope for finite-shape $2$-dimensional spherical polyhedral boundaries together with sharpness examples.\footnotemark[2]
+\end{abstract}
+\footnotetext[2]{Lean formalization forthcoming.}
+\setcounter{footnote}{2}
+
+\section{Introduction}\label{sec:intro}
+
+A \emph{$\mathrm{CAT}(0)$ group} is a group $\Gamma$ acting \emph{geometrically}---properly discontinuously and cocompactly by isometries---on a proper $\mathrm{CAT}(0)$ space $X$. In our companion series \cite{WTA26,STA26,STA26b,MCF26}, the weak Tits alternative was established for all $\mathrm{CAT}(0)$ groups \cite{WTA26}, and the strong Tits alternative---every subgroup is virtually abelian or contains a nonabelian free subgroup $\Ftwo$---was proved without geodesic completeness in flat rank at most two \cite{STA26}, for closed real-analytic $4$-manifolds of nonpositive curvature \cite{STA26b}, for closed smooth ($C^\infty$) $4$-manifolds without embedded flat $3$-submanifolds \cite{MCF26}, and in arbitrary flat rank for arbitrary products whose irreducible non-Euclidean factors have Tits components drawn from five broad admissible classes, completely without Kleiner--Lang metric currents \cite{KL20} \cite{MCF26}.
+
+Two major open questions remained after \cite{WTA26,STA26,STA26b,MCF26}. In arbitrary flat rank, the Tits alternative was known for $\Gamma$ itself (and hence for convex-cocompact subgroups), and for all subgroups under component-admissibility hypotheses, but remained open for general normal, subnormal, and commensurated subgroups of an arbitrary $\mathrm{CAT}(0)$ group without geodesic completeness or finite generation. In irreducible flat rank three with non-admissible $2$-dimensional Tits components, \cite[Theorem~1.3 and Section~6]{MCF26} narrowed any hypothetical counterexample $H\le\Gamma$ (with hitting support $S=\supp\nu\subset C$) into two surviving branches according to whether the equatorial-pole set
+\[
+K_0:=\bigl\{w\in\bd X:\ang(w,\eta)\le\tfrac{\pi}{2}\text{ for all }\eta\in S\bigr\}
+\]
+is nonempty (Branch~(I)) or empty (Branch~(II)).
+
+The present paper resolves the arbitrary-rank normal, subnormal, and commensurated subgroup problem, proves a stationary Busemann rigidity and exact half-line splitting theorem in arbitrary flat rank, and uses it to eliminate Branch~(I) ($K_0\neq\emptyset$) completely in flat rank three while sharpening the geometry of the sole surviving Branch~(II).
+
+\subsection*{Main results}
+
+Recall that a subgroup $A\le B$ is \emph{commensurated} in $B$, written $A\prec B$, if $[A:A\cap bAb^{-1}]<\infty$ for every $b\in B$ (equivalently, applying this to $b^{-1}$ and conjugating by $b$, both $[A:A\cap bAb^{-1}]$ and $[bAb^{-1}:A\cap bAb^{-1}]$ are finite for every $b\in B$). A \emph{finite commensurated chain} from $H$ to $L$ is a sequence $H=H_0\prec H_1\prec\dots\prec H_r=L$. Every normal subgroup ($r=1$), every finite-subnormal subgroup ($H=N_0\trianglelefteq N_1\trianglelefteq\dots\trianglelefteq N_r=L$), every commensurated subgroup ($r=1$), and every finite-index modification thereof is connected by a finite commensurated chain. A subgroup $L\le\Gamma$ is \emph{convex-cocompact} if $L$ preserves a nonempty closed convex subspace $Y\subset X$ and acts cocompactly on $Y$.
+
+\begin{theorem}[Arbitrary-rank Tits alternative for sub-commensurated subgroups]\label{thm:subcomm}
+Let $\Gamma$ act properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$ of arbitrary flat rank (not assumed geodesically complete), and let $L\le\Gamma$ be either $\Gamma$ itself or any convex-cocompact subgroup of $\Gamma$. Let $H\le L$ be any subgroup (not assumed finitely generated) connected to $L$ by a finite commensurated chain
+\[
+H=H_0\prec H_1\prec\dots\prec H_r=L.
+\]
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Unrestricted arbitrary flat rank.)} Every such subgroup $H$ is virtually abelian or contains a nonabelian free subgroup $\Ftwo$. In particular, every normal subgroup, every finite-subnormal subgroup, and every commensurated subgroup of $\Gamma$ (and every subgroup commensurable to one, or whose normalizer or commensurator is convex-cocompact) is virtually abelian or contains $\Ftwo$.
+\item[\textup{(2)}] \textup{(\cite{CLS26a,CLS26b}-free and \cite{KL20}-free mixed-factor version.)} When the convex $L$-cocompact subspace $Y\subset X$ is unbounded (the bounded case being trivial, as $L$ and $H$ are finite), let $Y'=\RR^m\times Y_1\times\dots\times Y_k\subset Y$ be a minimal nonempty closed convex $L$-invariant subspace splitting as in \cite[Lemma~4.1]{WTA26}, with finite-index factor-preserving subgroup $L_0\le L$ and projections $L_i=\operatorname{proj}_i(L_0)\le\Is(Y_i)$. If for every irreducible factor $Y_i$ such that $L_i$ contains no rank-one isometry, every connected component of $\tits Y_i$ of Tits diameter at least $\pi$ is admissible in the sense of \cite[Definition~2.8]{MCF26}, then $H$ is virtually abelian or contains $\Ftwo$ without invoking \cite{CLS26a,CLS26b} or \cite{KL20}.
+\end{enumerate}
+\end{theorem}
+
+Here part~\textup{(1)} follows from part~\textup{(2)} by invoking \cite[Lemma~4.3 and Theorem~1.4]{WTA26} (the latter depending on \cite{CLS26a,CLS26b}) solely to recognize $\tits Y_i$ as a thick irreducible spherical building---class~\textup{(iii)} of \cite[Definition~2.8]{MCF26}---whenever $L_i$ has no rank-one isometry. For rank-one factors, we prove a self-contained nondiscrete commensurated inheritance lemma (\cref{lem:r3_commensurated}) and show in \cref{prop:s_normal_sharpness} that commensurability is sharp: even unbounded conjugate intersections ($s$-normality) fail for nondiscrete rank-one actions. Note that \cref{thm:subcomm} concerns the individual dichotomy for $H$ itself (the hereditary statement for all subgroups of $H$ is equivalent to the full strong Tits alternative, as any $\mathrm{CAT}(0)$ group $K$ embeds as $K\times\{1\}\trianglelefteq K\times\ZZ$).
+
+Our second main theorem is completely independent of \cite{KL20} and \cite{CLS26a,CLS26b} and operates in arbitrary flat rank with no cocompactness assumed on the carrier $V$. Throughout, we distinguish the angular metric $\ang(\xi,\eta)=\min\{\dT(\xi,\eta),\pi\}\in[0,\pi]$ from the intrinsic Tits length metric $\dT(\xi,\eta)\in[0,\infty]$. We call a subset $K\subset\bd X$ \emph{pairwise angularly antipodal} (or \emph{$\pi$-discrete}) if $\ang(u,v)=\pi$ for all distinct $u,v\in K$ (equivalently $\dT(u,v)\ge\pi$). For a finitely generated group $H$ with a symmetric finite-support generating probability measure $\mu$ and a $\mu$-stationary Borel probability measure $\lambda$ on a visually compact $H$-invariant set $K\subset\bd X$ (meaning $\sum_{h\in H}\mu(h)\,h_*\lambda=\lambda$), the \emph{averaged Busemann drift} is
+\[
+\kappa_\mu(\lambda):=\sum_{h\in H}\mu(h)\int_K b_{w,o}(ho)\,d\lambda(w),
+\]
+which we verify in \cref{sec:stationary} is independent of the normalization basepoint $o\in X$.
+
+\begin{theorem}[Stationary Busemann rigidity and exact half-line splitting in arbitrary flat rank]\label{thm:stationary_rigidity_intro}
+Let $H$ be a finitely generated group with a symmetric finite-support generating probability measure $\mu$, acting by isometries on a proper $\mathrm{CAT}(0)$ space $X$. Suppose $V\subset X$ is a minimal nonempty closed convex $H$-invariant subspace (no cocompactness assumed) with finite geometric Tits dimension $\dim_{\mathrm{geom}}(\tits V)<\infty$ such that $H$ fixes no point of $\bd V$, and fix $o\in V$.
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Nonnegative drift and zero-drift rigidity.)} Let $K\subset\bd X$ be a visually compact $H$-invariant pairwise angularly antipodal subset, and let $\lambda$ be any nonatomic $\mu$-stationary Borel probability measure on $K$ with support $A:=\supp\lambda\subset K$. Then
+\[
+\kappa_\mu(\lambda)\ge 0,
+\]
+with equality $\kappa_\mu(\lambda)=0$ if and only if $b_{w,o}|_V\equiv 0$ identically on $V$ for every $w\in A$. Whenever $\kappa_\mu(\lambda)=0$, fixing any $w\in A$ and letting $r_x:[0,\infty)\to X$ be the unit-speed geodesic ray from $x\in V$ toward $w$, the map
+\[
+\Psi:V\times[0,\infty)\longrightarrow X,\qquad \Psi(x,t):=r_x(t)
+\]
+is an exact isometric embedding. Consequently, for every sequence of basepoints $v_n\in V$, scales $s_n\to\infty$, and non-principal ultrafilter $\omega$, there is an isometric embedding $V_\omega\times[0,\infty)\hookrightarrow X_\omega$. In particular, whenever $X_\omega$ has compact topological dimension at most $D<\infty$ (for instance, whenever $\Is(X)$ acts cocompactly on $X$ of flat rank at most $D$), $V_\omega$ has compact topological dimension at most $D-1$.
+\item[\textup{(2)}] \textup{(Automatic orthogonality and unconditional half-line splitting.)} Suppose $K\subset\bd X$ is a nonempty visually compact $H$-invariant pairwise angularly antipodal subset with no finite $H$-orbit in $K$. Then either $\Ftwo\le H$, or else $\Lambda(H)\subset K^\perp:=\{\xi\in\bd X:\ang(\xi,w)=\pi/2\ \forall w\in K\}$, uniform orbit-relative Busemann sublinearity $\sup_{w\in K}|b_{w,o}(ho)|=o(d(o,ho))$ holds, there exists a $\mu$-stationary probability measure $\lambda$ on $K$, every such $\lambda$ is nonatomic with $\kappa_\mu(\lambda)=0$, and all conclusions of~\textup{(1)} hold.
+\end{enumerate}
+\end{theorem}
+
+Crucially, \cref{thm:stationary_rigidity_intro} requires \emph{no} $H$-invariant probability measure on $K$ (only a $\mu$-stationary measure, which always exists on compact $K$), \emph{no} Property~(T) or bounded-cocycle assumption, and \emph{no} extremality or ergodicity of $\lambda$. Applying \cref{thm:stationary_rigidity_intro} in flat rank three together with the non-cocompact low-rank carrier theorem \cite[Theorem~2.6]{MCF26} yields our third main theorem.
+
+\begin{theorem}[Compact antipodal sets, elimination of Branch~(I), and Branch~(II) geometry in flat rank three]\label{thm:rank3_main}
+Let $\Gamma$ act properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ space $X$ of flat rank at most three.
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Compact antipodal-set strong Tits alternative.)} Every subgroup $H\le\Gamma$ (not assumed finitely generated) preserving a nonempty visually compact pairwise angularly antipodal subset $K\subset\bd X$ (with no join or admissibility assumption on $\tits X$) is virtually abelian or contains $\Ftwo$.
+\item[\textup{(2)}] \textup{(Complete elimination of Branch~(I) of \cite{MCF26}.)} Let $H\le\Gamma$ be any finitely generated nonamenable subgroup without $\Ftwo$, with symmetric finite-support generating measure $\mu$, hitting measure $\nu$, and support $S=\supp\nu$ contained in a connected component $C$ of $\tits X$ (see \cite[Section~5]{MCF26}). Then the equatorial-pole set is empty:
+\[
+K_0:=\bigl\{w\in\bd X:\ang(w,\eta)\le\tfrac{\pi}{2}\text{ for all }\eta\in S\bigr\}=\emptyset,
+\]
+and the ambient angular circumradius satisfies the strict gap
+\[
+\rho_S:=\min_{w\in\bd X}\sup_{\eta\in S}\ang(w,\eta)>\frac{\pi}{2}
+\]
+unconditionally (attained in $C$).
+\item[\textup{(3)}] \textup{(Residual Branch~(II) potential, joining-line, and polyhedral geometry.)} For any $H\le\Gamma$ as in~\textup{(2)} and any minimal nonempty closed convex $H$-invariant carrier $V\subset X$ with $o\in V$:
+\begin{enumerate}
+\item[\textup{(a)}] Every pair $(\xi,\zeta)\in S\times S$ is $H$-dual, and no geodesic line $\ell\subset V$ joining two points of $S$ is rank-one in $V$ (i.e., $P_V(\ell)=\RR\times Y_\ell$ satisfies $\bd Y_\ell\neq\emptyset$).
+\item[\textup{(b)}] The $\nu$-averaged Busemann potential $F_\nu(x):=\int_S b_{w,o}(x)\,d\nu(w)$ satisfies $(\mathcal{P}_\mu F_\nu)(x):=\sum_{g\in H}\mu(g)F_\nu(gx)=F_\nu(x)+\ell_\mu$ (where $\ell_\mu>0$ is the linear drift of $(H,\mu)$), has uniformly positive asymptotic slope $\delta:=\min_{\eta\in\bd V}s_\nu(\eta)>0$, and is proper on $V$ (satisfying $F_\nu(x)\ge\frac{\delta}{2}d(o,x)$ for all sufficiently large $d(o,x)$, and attaining its minimum on a nonempty compact convex set).
+\item[\textup{(c)}] For every antipodal pair $(\xi,\zeta)\in S\times S$ not joined by a geodesic line in $V$, every nonempty sublevel $\{x\in V:b_{\xi,o}(x)+b_{\zeta,o}(x)\le t\}$ has the same ideal boundary $Z(\xi,\zeta)=\{\eta\in\bd V:\ang(\eta,\xi)+\ang(\eta,\zeta)=\pi\}$, yielding a canonical $H$-equivariant center $c(\xi,\zeta)\in Z^*(\xi,\zeta):=\{\alpha\in Z(\xi,\zeta):\ang(\alpha,\eta)\le\pi/2\ \forall\eta\in Z(\xi,\zeta)\}\subset\bd V$ with $\ang(c(\xi,\zeta),\xi)=\ang(c(\xi,\zeta),\zeta)=\pi/2$.
+\item[\textup{(d)}] Let $M\subset S$ be any minimal visually compact $H$-invariant subset with constancy angle $\theta_M$ \cite[Lemma~3.4(1)]{STA26}. If $C$ is a finite-shape $2$-dimensional $\mathrm{CAT}(1)$ spherical polyhedral complex as in \cite[Theorem~5.6]{MCF26} (so $\theta_M\in[\arccos(-1/3),\pi)$), then for every fixed $x\in C$, the distance-$\theta_M$ locus $\{q\in C:\dT(x,q)=\theta_M\}$ (including broken vertex-passing geodesics) maps under the local-coordinate chart system $\tau$ into a finite saturated chartwise union $E_{\theta_M}(x)$ of full chartwise spherical circles, open edge strata, and finite sets; in particular, for every $q\in M$ a full-$\nu$-measure subset of $S$ maps under $\tau$ into $E_{\theta_M}(q)$.
+\end{enumerate}
+\end{enumerate}
+\end{theorem}
+
+\subsection*{Dependency summary}
+To keep upstream dependencies completely transparent:
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.36\textwidth}p{0.24\textwidth}p{0.32\textwidth}@{}}
+\hline
+Result & Uses \cite{KL20}? & Uses \cite{CLS26a,CLS26b}?\\
+\hline
+\cref{thm:subcomm}\textup{(1)} \& \cref{cor:subcomm_consequences} (unrestricted) & No & Yes (via \cite[Theorem~1.4]{WTA26})\\
+\cref{thm:subcomm}\textup{(2)} (mixed-factor \& its corollaries) & No & No\\
+\cref{thm:stationary_rigidity_intro} (stationary rigidity) & No & No\\
+\cref{thm:rank3_main} (flat rank $3$) & No & No\\
+\hline
+\end{tabular}
+\end{center}
+Conditional on the stated external inputs, no proof in this paper invokes Kleiner--Lang metric currents \cite{KL20}. The only recognition step invoking \cite{CLS26a,CLS26b} is the unrestricted non-rank-one branch of \cref{thm:subcomm}\textup{(1)} (together with unrestricted consequences derived from it in \cref{cor:subcomm_consequences}, whose mixed-factor counterparts under the hypotheses of \cref{thm:subcomm}\textup{(2)} are likewise \cite{CLS26a,CLS26b}-free); in particular, \cref{thm:subcomm}\textup{(2)}, \cref{thm:stationary_rigidity_intro}, and \cref{thm:rank3_main} make no use of \cite{CLS26a,CLS26b} or \cite{KL20}.
+
+\subsection*{Organization}
+\Cref{sec:subcomm} develops nondiscrete rank-one commensurated inheritance, proves the mixed-factor product reduction and \cref{thm:subcomm}, records algebraic and geometric corollaries (including convex-cocompact centralizers), and presents the $\PSL_2(\RR)$ sharpness counterexample for $s$-normality. \Cref{sec:stationary} establishes minimal carrier existence from properness alone, the decreasing convex sublevel center lemma, $\mu$-harmonic constancy, the general compact antipodal-set ping-pong and sublinearity proposition, and \cref{thm:stationary_rigidity_intro}. \Cref{sec:rank3} proves \cref{thm:rank3_main} together with the warped-surface Busemann-sum examples and the non-Borel finite-shape triangulation example on $T\times\RR^2$.
+
+\section{Nondiscrete rank-one inheritance and arbitrary-rank sub-commensurated subgroups}\label{sec:subcomm}
+
+\subsection{Conventions and standard inputs}
+Throughout, $Y$ denotes a proper $\mathrm{CAT}(0)$ space with visual boundary $\bd Y$ equipped with the cone topology, visual compactification $\overline{Y}=Y\cup\bd Y$, angular metric $\ang(\xi,\eta)=\min\{\dT(\xi,\eta),\pi\}\in[0,\pi]$, and intrinsic Tits length metric $\dT\in[0,\infty]$. By the \emph{flat rank} of a cocompact proper $\mathrm{CAT}(0)$ space $X$, we mean Kleiner's asymptotic flat rank $\dim_{\mathrm{geom}}(X_\omega)=\dim_{\mathrm{geom}}(\tits X)+1$ \cite[Theorem~C]{Kle99}. For $g\in\Is(Y)$, we say $g$ is a \emph{rank-one isometry} if $g$ is hyperbolic and translates a geodesic line $c$ that does not bound a flat half-plane; its attracting and repelling endpoints are $g^+=c(+\infty)$ and $g^-=c(-\infty)$. We use three standard facts from $\mathrm{CAT}(0)$ geometry (stated explicitly here for precision):
+\begin{enumerate}
+\item[(E1)] \emph{North--south dynamics of a single rank-one isometry} \cite[Lemma~III.3.3]{Bal95}: if $g\in\Is(Y)$ is rank one, then for all visual neighborhoods $U^\pm$ of $g^\pm$ in $\overline{Y}$, there exists $N\ge 1$ such that $g^n(\overline{Y}\setminus U^-)\subset U^+$ and $g^{-n}(\overline{Y}\setminus U^+)\subset U^-$ for all $n\ge N$ (no ambient group discreteness is needed). In particular, the only points of $\bd Y$ fixed by any nonzero power $g^m$ ($m\neq 0$) are $g^+$ and $g^-$.
+\item[(E2)] \emph{Visibility across $\dT>\pi$} \cite[Proposition~II.9.21(1)--(2)]{BH99}: if $\xi,\eta\in\bd Y$ satisfy $\dT(\xi,\eta)>\pi$, then there exists a geodesic line in $Y$ joining $\xi$ and $\eta$.
+\item[(E3)] \emph{Amenable subgroups of $\mathrm{CAT}(0)$ groups} \cite[Corollary~B]{AB98}, \cite[Corollary~1.4]{Cap09}: every amenable subgroup (not assumed finitely generated) of a group acting geometrically on a proper $\mathrm{CAT}(0)$ space is virtually abelian.
+\end{enumerate}
+
+We also summarize the exact results from our companion papers \cite{WTA26,STA26,STA26b,MCF26} invoked below so that every hypothesis can be verified directly at each call site:
+\begin{enumerate}
+\item[(C1)] \emph{Splitting, rank-one lemmas, and boundary alternative} \cite[Theorem~1.4, Lemmas~2.2, 4.1, 4.2, 4.3]{WTA26}: for a geometric action $L\curvearrowright Y$ on an unbounded proper $\mathrm{CAT}(0)$ space, there exist a minimal closed convex $L$-invariant subspace $Y'=\RR^m\times Y_1\times\dots\times Y_k$ (each $Y_i$ irreducible, unbounded, not isometric to $\RR$) and a finite-index factor-preserving subgroup $L_0\le L$ whose projections $L_i\le\Is(Y_i)$ act cocompactly and minimally on $Y_i$ with no finite-index subgroup fixing a point of $\bd Y_i$ (\cite[Lemma~4.1]{WTA26}). Without discreteness: a rank-one line whose endpoints $(\xi,\eta)$ are $K$-dual (witnessed by $k_n o\to\xi$ and $k_n^{-1}o\to\eta$ with $k_n\in K$) makes $k_n\in K$ a rank-one isometry for all sufficiently large $n$ (\cite[Lemma~2.2]{WTA26}, citing \cite[Lemma~III.3.2]{Bal95} and \cite[Lemma~3.7]{Lin18}); a subgroup containing a rank-one isometry with no finite-index boundary fixed point contains $\Ftwo$ (\cite[Lemma~4.2]{WTA26}); if a minimal cocompact $Y_i$ has $\tits Y_i$ a nontrivial spherical join, then $Y_i$ splits as a product (\cite[Lemma~4.3]{WTA26}); and (relying on \cite{CLS26a,CLS26b}) a cocompact $G\le\Is(Y_i)$ fixing no point of $\bd Y_i$ and containing no rank-one isometry forces $\tits Y_i$ to be a nontrivial spherical join or a thick irreducible spherical building of dimension at least one (\cite[Theorem~1.4]{WTA26}).
+\item[(C2)] \emph{Positive drift, $\pi$-convergence, and random-walk constancy} \cite[Section~3.1, Lemmas~3.3, 3.4]{STA26}, \cite[Lemma~2.1]{STA26b}: moving-sequence $\pi$-convergence holds on proper $\mathrm{CAT}(0)$ spaces (\cite[Lemma~3.3]{STA26}). For a geometric action $\Gamma\curvearrowright X$ and a finitely generated nonamenable subgroup $H\le\Gamma$ with symmetric finite-support generating measure $\mu$ and $\Ftwo\not\le H$, Kesten's theorem and the Karlsson--Margulis multiplicative ergodic theorem as applied in \cite[Section~3.1]{STA26} (cf.\ \cite{Ize23}, which also supplies the zero-drift \cite[Theorem~A]{Ize23} used in \cref{prop:mixed_factor_master}) yield strictly positive linear drift $\ell_\mu>0$ and almost-sure visual convergence of the right random walk $(Z_n o)$ to a $\mu$-stationary hitting measure $\nu$ (supported on $S=\supp\nu$ inside a single connected component $C$ of $\tits X$); moreover, $(\nu\times\nu)(\{\ang=\pi\})=1$, and every minimal visually compact $H$-invariant $M\subset S$ has a constancy angle $\theta_M\in[\pi/2,\pi]$ such that for each $p\in M$, $\ang(p,\xi)=\theta_M$ for $\nu$-a.e.\ $\xi\in S$ (\cite[Lemma~3.4(1)]{STA26}).
+\item[(C3)] \emph{Absence of finite boundary orbits in flat rank $\le 3$ (metric-current-free)} \cite[Theorem~1.3(1) and Theorem~4.3(2)]{STA26b}: if $\Gamma\curvearrowright X$ is geometric of flat rank at most three and $H\le\Gamma$ is finitely generated nonamenable without $\Ftwo$, then $H$ has no finite orbit in $\bd X$. To keep the dependency chain completely free of \cite{KL20} (replacing the older rank-$\le 2$ invocation of \cite{STA26}), one substitutes~(C4)(a) directly in \cite[Proof of Theorem~4.3(2)]{STA26b}: a finitely generated nonamenable finite-index subgroup fixing a boundary point centralizes an infinite cyclic subgroup $A\le\Gamma$ by \cite[Lemma~4.1]{STA26b}; by \cite[Proposition~4.2]{STA26b} the quotient $C_\Gamma(A)/A$ acts geometrically on a space of flat rank at most two, where applying~(C4)(a) with the whole space as carrier gives either $\Ftwo$ (lifting via free generators) or a virtually abelian image (whose preimage is amenable because the kernel in the subgroup is a subgroup of cyclic $A$, a contradiction). Taking the whole ambient space as carrier in~(C4)(a) likewise gives the metric-current-free flat-rank-$\le 2$ strong Tits alternative used in \cref{sec:rank3}.
+\item[(C4)] \emph{Zero-currents carrier, Jung center, and master-product theorems} \cite[Theorems~2.6, 2.9, 3.4, Corollary~3.2(1)]{MCF26}: (a) for geometric $\Gamma\curvearrowright X$ of arbitrary flat rank and a nonempty closed convex $H$-invariant $W\subset X$ whose moving-basepoint asymptotic cones all have compact topological dimension $\le 2$ (no cocompactness on $W$), $H$ is virtually abelian or contains $\Ftwo$ (\cite[Theorem~2.6]{MCF26}); (b) in proper $V$ with $\dim_{\mathrm{geom}}(\tits V)<\infty$, every nonempty Tits-complete $\pi$-convex $Z^*\subset\tits V$ with $\operatorname{diam}_T(Z^*)\le\pi/2$ has a unique $\Is(Z^*)$-invariant angular circumcenter $c(Z^*)\in Z^*$ (\cite[Corollary~3.2(1)]{MCF26}); (c) \emph{Five admissible classes and terminal product exclusion} \cite[Definition~2.8, Theorems~2.7, 2.9, 3.4, 3.6, and Proposition~3.5]{MCF26}: a connected component $C$ of $\tits X_i$ with $\operatorname{diam}_T(C)\ge\pi$ is \emph{admissible} if it belongs to one of five classes: \textup{(i)} Tits-separable; \textup{(ii)} $\dim_{\mathrm{geom}}(C)\le 1$; \textup{(iii)} isometric to a metric spherical building modeled on $(S^d,W)$ ($W\le O(d+1)$ finite); \textup{(iv)} a mixed spherical join $C_1*C_2$ with $C_1$ Tits-separable and $C_2$ a metric spherical building; or \textup{(v)} a countable $\Stab_{\Is(X_i)}(C)$-invariant covering by visually closed pieces with Tits-separable pairwise overlaps whose pieces lie in \textup{(i)}, \textup{(iii)}, or mixed joins with $d_2=0$ or $Z_1=\emptyset$. In the complexity-minimization product induction of \cite[Proof of Theorem~2.9]{MCF26} for a geometric action $\Gamma_0\curvearrowright X'=\RR^m\times X_1\times\dots\times X_k$ (preserving all factors), where a finitely generated nonamenable $K'\le\Gamma_0$ without $\Ftwo$ fixes $o'_0\in\RR^m$, fixes a point $x'_r\in X_r$ on every bounded/point factor, and stabilizes $P_i=\RR^{r_i}\times W_i\subset X_i$ (trivial action on $\RR^{r_i}$, $W_i=X_i$ when $r_i=0$ and $W_i$ unbounded), two preliminary reductions strictly decrease the complexity $c=\sum_{W_i\text{ unbounded}}(d_i+1-r_i)$ while preserving all other stabilized products and retaining every fixed point factor (via full-product Arzel\`a--Ascoli recentering in $\Gamma_0\curvearrowright X'$, applied to coordinate isometries and their inverses): (i) \emph{boundary-fixed stabilization} (\cite[Proof of Theorem~2.9, Case~2]{MCF26}, cf.\ \cite[Lemma~3.9]{STA26}): if some unbounded $W_j$ has a $K'$-fixed point in $\bd W_j$, conjugating in $\Gamma_0$ and passing to a finitely generated nonamenable subgroup of the Busemann kernel stabilizes $P'_j=\RR^{r_j+1}\times W'_j\subset X_j$ (replacing $W'_j$ by its unique circumcenter if $W'_j$ is bounded) with trivial action on $\RR^{r_j+1}$, strictly decreasing $c$; and (ii) \emph{zero-drift reduction} (\cite[Proof of Theorem~2.9, Case~3]{MCF26}): if some unbounded $W_j$ has no $K'$-fixed point in $\bd W_j$ and zero drift for $(K',\mu')$, Izeki's zero-drift theorem \cite[Theorem~A]{Ize23} yields a $K'$-invariant finite-dimensional flat $F\subset W_j$ (the image of $K'$ in $\Is(F)\hookrightarrow\mathrm{GL}(\dim F+1,\RR)$ via homogeneous coordinates is finitely generated and contains no $\Ftwo$, since a free generating pair would lift, hence is virtually solvable by \cite[Theorem~1]{Tit72}, so the kernel is nonamenable), so passing by locality of amenability to a finitely generated nonamenable subgroup of the kernel fixes a point $w_j\in W_j$ (replacing $P_j$ by $\RR^{r_j}\times\{w_j\}$), strictly decreasing $c$. Consequently, at a minimal-complexity tuple every unbounded $W_i$ ($i\in I_+\neq\emptyset$) has positive drift for $(K',\mu')$ and no $K'$-fixed point in $\bd W_i$. If in addition every diameter-$\ge\pi$ connected component of $\tits X_i$ ($i\in I_+$) is admissible, then \cite[Proof of Theorem~2.9]{MCF26} yields a contradiction (hence $\Ftwo\le K'$) across all five classes for the $K'$-invariant component $C_i\subset\tits X_i$ containing $S_i\subset\tits W_i\cap C_i$ (noting $\theta_{M_i}>\pi/2$ by \cite[Theorem~3.1]{MCF26}): classes~\textup{(i)}, \textup{(iii)}, and~\textup{(v)} are excluded directly on $S_i\subset C_i$ without discreteness or $W_i=X_i$ (\cite[Lemma~2.1, Theorems~2.7, 3.4, 3.6]{MCF26}); class~\textup{(iv)} either satisfies $Z_1=\emptyset$ (excluded by \cite[Theorem~2.7(a)]{MCF26}) or yields a $K'$-fixed canonical circumcenter $c_1\in Z(C_i)\subset\tits X_i$ (\cite[Proposition~3.5]{MCF26}), which for $r_i=0$ contradicts the absence of a fixed point in $\bd W_i$ and for $r_i\ge 1$ is orthogonal to $S^{r_i-1}=\tits\RR^{r_i}$ and spans an orthogonal half-$(r_i+1)$-flat $F_0\times[0,\infty)\subset X_i$, strictly decreasing the complexity $c$ by full-product parallel-set stabilization in $X'$ while preserving every point factor; and class~\textup{(ii)} forces $r_i=0$ ($W_i=X_i$) for all $i\in I_+$ (since $r_i\ge 1$ gives $S^{r_i-1}*\tits W_i\subset C_i$, forcing $\dim_{\mathrm{geom}}(\tits W_i)=0$ and $\Ftwo\le K'$ by \cite[Lemma~3.4, Proposition~3.5]{STA26}), so $K'$ acts properly discontinuously on $Y_+=\prod_{i\in I_+}X_i$ (all non-$I_+$ coordinates being fixed points of $K'$) and has a hyperbolic element $g\in K'$ with a hyperbolic coordinate $g_{i_0}\in\Is(X_{i_0})$, where the uniform parallel-$2$-flat separation and finite-branching bounds lift to $\operatorname{Min}_{X'}(g)$ using the full geometric action $\Gamma_0\curvearrowright X'$, without assuming discrete factor projections, yielding $\Ftwo\le K'$ via \cite[Theorem~2.4]{MCF26}.
+\item[(C5)] \emph{Equatorial poles and finite-shape polyhedral bounds in flat rank $3$} \cite[Theorems~5.3, 5.6]{MCF26}: in flat rank $3$, if $K_0\neq\emptyset$, then $K_0$ is visually compact, $H$-invariant, infinite, and $\pi$-discrete ($\dT(w,w')=\pi$); in a finite-shape $2$-dimensional spherical polyhedral component $C$, $\theta_M\in[\arccos(-1/3),\pi)$, every vertex-free geodesic of length $<\pi$ traverses at most $C_0(\mathcal{S})$ cells, every geodesic of length $<\pi$ visits at most $M_0(\mathcal{S})$ vertices, and $\{\dT(x,v):v\in C^{(0)},\ \dT(x,v)<\pi\}$ is finite for each $x\in C$.
+\end{enumerate}
+
+\subsection{Nondiscrete rank-one extraction and commensurated inheritance}
+
+\begin{lemma}[Angular and Tits isolation of rank-one endpoints]\label{lem:r1_isolated}
+Let $Y$ be a proper $\mathrm{CAT}(0)$ space and let $g\in\Is(Y)$ be a rank-one isometry with endpoints $g^+,g^-\in\bd Y$. Then for every $\eta\in\bd Y\setminus\{g^+\}$, we have $\ang(g^+,\eta)=\pi$ and $\dT(g^+,\eta)=\infty$ (and symmetrically for $g^-$). Moreover, $g^+$ and $\eta$ are joined by a rank-one geodesic line in $Y$.
+\end{lemma}
+
+\begin{proof}
+Fix $\eta\in\bd Y\setminus\{g^+\}$. By (E1), $g^{-n}(\eta)\to g^-$ visually as $n\to\infty$. Since $g$ acts isometrically on $(\bd Y,\ang)$, fixes $g^+$, and $\ang$ is visually lower semicontinuous \cite[Proposition~II.9.5]{BH99},
+\[
+\pi=\ang(g^+,g^-)\le\liminf_{n\to\infty}\ang(g^+,g^{-n}\eta)=\liminf_{n\to\infty}\ang(g^n g^+,\eta)=\ang(g^+,\eta)\le\pi,
+\]
+where $\ang(g^+,g^-)=\pi$ because $g^+,g^-$ are the endpoints of an axis of $g$. Thus $\ang(g^+,\eta)=\pi$ for every $\eta\neq g^+$.
+
+Because $\dT$ is the \emph{induced length metric} of the angular metric $\ang$ on $\bd Y$ \cite[Section~II.9]{BH99}, any finite-length $\ang$-rectifiable path $\gamma:[0,1]\to(\bd Y,\ang)$ starting at $\gamma(0)=g^+$ is continuous with respect to $\ang$. Since the open angular ball $\{z\in\bd Y:\ang(g^+,z)<\pi\}$ is the singleton $\{g^+\}$, the preimage $\gamma^{-1}(\{g^+\})$ is both open and closed in $[0,1]$ and contains $0$, so $\gamma\equiv g^+$. Hence no finite-length path connects $g^+$ to $\eta\neq g^+$, forcing $\dT(g^+,\eta)=\infty>\pi$.
+
+By (E2), there exists a geodesic line $c$ in $Y$ joining $g^+$ and $\eta$. If $c$ bounded a flat half-plane $H\subset Y$, then $\tits H$ would provide a continuous path of length $\pi$ in $(\bd Y,\ang)$ from $g^+$ to $\eta$, contradicting $\dT(g^+,\eta)=\infty$. Therefore $c$ is a rank-one geodesic line. The argument for $g^-$ is symmetric.
+\end{proof}
+
+\begin{lemma}[Nondiscrete rank-one limit-set extraction]\label{lem:r2_extract}
+Let $Y$ be a proper $\mathrm{CAT}(0)$ space, let $g\in\Is(Y)$ be a rank-one isometry, and let $K\le\Is(Y)$ be any subgroup (not assumed discrete or finitely generated) whose visual limit set $\Lambda(K):=\overline{K\cdot o}^{\mathrm{vis}}\cap\bd Y$ contains both $g^+$ and $g^-$. Then $K$ contains a rank-one isometry.
+\end{lemma}
+
+\begin{proof}
+Limit sets and visual convergence of orbit sequences are independent of the basepoint $o\in Y$, so we choose $o$ on an axis of $g$. Pick sequences $a_n,b_n\in K$ with $a_n o\to g^+$ and $b_n o\to g^-$ visually. Since $d(o,a_n^{-1}o)=d(o,a_n o)\to\infty$ and $d(o,b_n^{-1}o)=d(o,b_n o)\to\infty$, compactness of the visual compactification $\overline{Y}=Y\cup\bd Y$ yields subsequences (not relabeled) such that $a_n^{-1}o\to\xi\in\Lambda(K)$ and $b_n^{-1}o\to\eta\in\Lambda(K)$ visually.
+
+\emph{Case 1: $\xi\neq g^+$.} By \cref{lem:r1_isolated}, $\xi$ and $g^+$ are the endpoints of a rank-one geodesic line in $Y$, and they are $K$-dual as witnessed by $a_n^{-1}o\to\xi$ and $a_n o\to g^+$. By Ballmann's closing lemma without discreteness \cite[Lemma~2.2]{WTA26} (citing \cite[Lemma~III.3.2]{Bal95} and \cite[Lemma~3.7]{Lin18}), $a_n\in K$ is a rank-one isometry for all sufficiently large $n$.
+
+\emph{Case 2: $\eta\neq g^-$.} Symmetrically, $b_n\in K$ is a rank-one isometry for all sufficiently large $n$.
+
+\emph{Case 3: $\xi=g^+$ and $\eta=g^-$.} Set $c_n:=a_n b_n\in K$. Fix any $\varepsilon\in(0,\pi/2)$ and any radius $R>0$. Because $o$ lies on an axis of $g$, the rays $[o,g^+)$ and $[o,g^-)$ are opposite halves of a geodesic line, so $\widetilde{\angle}_o(g^+(1),g^-(1))=\pi$. By visual convergence $a_n^{-1}o\to g^+$ and $b_n o\to g^-$ and monotonicity of $\mathrm{CAT}(0)$ comparison angles, for all sufficiently large $n$ we have $A_n:=d(o,a_n^{-1}o)>\max\{R,1\}$, $B_n:=d(o,b_n o)>\max\{R,1\}$, and
+\[
+\alpha_n:=\widetilde{\angle}_o(a_n^{-1}o,b_n o)\ge\widetilde{\angle}_o\bigl((a_n^{-1}o)(1),(b_n o)(1)\bigr)>\pi-\varepsilon>\frac{\pi}{2},
+\]
+where $z(r)$ denotes the point at distance $r$ from $o$ on $[o,z]$. Since $\cos\alpha_n<0$, the Euclidean law of cosines in the comparison triangle $\overline{\triangle}(o,a_n^{-1}o,b_n o)$ gives
+\[
+d(o,a_n b_n o)^2=d(a_n^{-1}o,b_n o)^2=A_n^2+B_n^2-2A_n B_n\cos\alpha_n\ge A_n^2+B_n^2\longrightarrow\infty.
+\]
+Moreover, since the three angles of $\overline{\triangle}(o,a_n^{-1}o,b_n o)$ sum to $\pi$, the comparison angle at $a_n^{-1}o$ between $o$ and $b_n o$ is strictly less than $\varepsilon$. Applying the isometry $a_n$, the comparison angle at $o$ between $a_n o$ and $a_n b_n o$ is strictly less than $\varepsilon$. For all large $n$ (so that $d(o,a_n o)>R$ and $d(o,a_n b_n o)>R$), $\mathrm{CAT}(0)$ comparison yields
+\[
+d\bigl((a_n o)(R),(a_n b_n o)(R)\bigr)\le 2R\sin(\varepsilon/2).
+\]
+Since $a_n o\to g^+$ visually and $\varepsilon\in(0,\pi/2)$ and $R>0$ are arbitrary, we obtain $c_n o=a_n b_n o\to g^+$ visually.
+
+Applying the exact same argument with $a_n':=b_n^{-1}$ (which satisfies $a_n' o\to g^-$ and $(a_n')^{-1}o=b_n o\to g^-$) and $b_n':=a_n^{-1}$ (which satisfies $b_n' o\to g^+$) with $g^+$ and $g^-$ interchanged yields $c_n^{-1}o=b_n^{-1}a_n^{-1}o\to g^-$ visually. Thus $c_n\in K$ witnesses $K$-duality of the endpoints $(g^-,g^+)$ of the rank-one axis of $g$, and \cite[Lemma~2.2]{WTA26} implies that $c_n=a_n b_n\in K$ is a rank-one isometry for all sufficiently large $n$.
+\end{proof}
+
+\begin{lemma}[Nondiscrete commensurated inheritance of non-elementary rank-one dynamics]\label{lem:r3_commensurated}
+Let $Y$ be a proper $\mathrm{CAT}(0)$ space, let $G\le\Is(Y)$ be a subgroup (not assumed discrete) that contains a rank-one isometry $g$ and has no finite-index subgroup fixing a point of $\bd Y$, and let $K\le G$ be a commensurated subgroup ($K\prec G$). Then either:
+\begin{enumerate}
+\item[\textup{(1)}] $K$ has bounded orbits in $Y$ (and hence fixes a point $y_0\in Y$, the unique circumcenter of any orbit); or
+\item[\textup{(2)}] $K$ contains a rank-one isometry and no finite-index subgroup of $K$ fixes a point of $\bd Y$ (in particular, $\Ftwo\le K$ by \cite[Lemma~4.2]{WTA26}).
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+If $K$ has a bounded orbit in $Y$, then the unique circumcenter of that orbit \cite[Proposition~II.2.7]{BH99} is fixed by $K$, giving~\textup{(1)}. Assume now that $K$ has unbounded orbits in $Y$. By properness of $Y$, the visual limit set $\Lambda(K)\subset\bd Y$ is nonempty and visually closed.
+
+We first check that $\Lambda(K)$ is $G$-invariant. If $K_1\le K$ has finite index, write $K=\bigcup_{j=1}^m K_1 f_j$ as a finite union of right cosets. Setting $R:=\max_{1\le j\le m} d(o,f_j o)$, every $k=k_1 f_j\in K$ satisfies $d(ko,k_1 o)=d(f_j o,o)\le R$, so $K\cdot o\subset N_R(K_1\cdot o)$ and hence $\Lambda(K_1)=\Lambda(K)$. For every $\gamma\in G$, the commensurability assumption applied to $\gamma$ and $\gamma^{-1}$ implies that $K\cap\gamma K\gamma^{-1}$ has finite index in both $K$ and $\gamma K\gamma^{-1}$. Therefore
+\[
+\Lambda(K)=\Lambda(K\cap\gamma K\gamma^{-1})=\Lambda(\gamma K\gamma^{-1})=\gamma\Lambda(K)
+\]
+(using basepoint independence of limit sets in the last equality). Thus $\Lambda(K)$ is $G$-invariant.
+
+Next, observe that $G$ having no finite-index subgroup fixing a point of $\bd Y$ is equivalent to $G$ having no finite orbit in $\bd Y$. Because $\Lambda(K)$ is nonempty and $G$-invariant, $\Lambda(K)$ must be infinite; in particular, there exists $\zeta\in\Lambda(K)\setminus\{g^+,g^-\}$. By (E1) and visual closedness of $\Lambda(K)$, $g^n\zeta\to g^+$ and $g^{-n}\zeta\to g^-$ lie in $\Lambda(K)$. Hence \cref{lem:r2_extract} produces a rank-one isometry $r\in K$.
+
+Finally, let $F(K):=\{z\in\bd Y:|K\cdot z|<\infty\}$ be the set of boundary points with finite $K$-orbit. Clearly $F(K_1)=F(K)$ for every finite-index subgroup $K_1\le K$ (using finitely many left cosets of $K_1$ in $K$). By two-sided commensurability as above, for every $\gamma\in G$,
+\[
+F(K)=F(K\cap\gamma K\gamma^{-1})=F(\gamma K\gamma^{-1})=\gamma F(K),
+\]
+so $F(K)$ is $G$-invariant. On the other hand, if $z\in F(K)$, then $z$ has finite orbit under $\langle r\rangle$, so some nonzero power $r^m$ fixes $z$; by (E1), $z\in\{r^+,r^-\}$. Thus $|F(K)|\le 2$. Because $G$ has no finite orbit in $\bd Y$, this forces $F(K)=\emptyset$, i.e., no finite-index subgroup of $K$ fixes a point of $\bd Y$. Applying \cite[Lemma~4.2]{WTA26} yields $\Ftwo\le K$.
+\end{proof}
+
+\subsection{Mixed-factor master-product reduction and proof of \texorpdfstring{\cref{thm:subcomm}}{Theorem 1.1}}
+
+To apply the metric-current-free product engine of \cite[Theorem~2.9]{MCF26} when a subgroup fixes a point in each rank-one factor while the remaining factors have admissible Tits components, we state the exact mixed-factor consequence of \cite[Proof of Theorem~2.9]{MCF26} cleanly (keeping the full geometric ambient action intact).
+
+\begin{proposition}[Mixed-factor master-product reduction]\label{prop:mixed_factor_master}
+Let $\Gamma_0$ act properly discontinuously and cocompactly by isometries on a proper $\mathrm{CAT}(0)$ product $X'=\RR^m\times X_1\times\dots\times X_k$, preserving each factor, where each $X_i$ is irreducible and unbounded. Partition $\{1,\dots,k\}=I_R\sqcup I_B$ such that for every $i\in I_B$, every connected component $C$ of $\tits X_i$ with $\operatorname{diam}_T(C)\ge\pi$ is admissible in the sense of \cite[Definition~2.8]{MCF26}. Suppose a subgroup $K_0\le\Gamma_0$ fixes a point $x_r\in X_r$ for every $r\in I_R$. Then $K_0$ is virtually abelian or contains $\Ftwo$ (without invoking \cite{KL20} or \cite{CLS26a,CLS26b}).
+\end{proposition}
+
+\begin{proof}
+Suppose for contradiction that $K_0$ is neither virtually abelian nor contains $\Ftwo$. By (E3), $K_0$ is nonamenable, and because amenability is a local property (a group is amenable if every finitely generated subgroup is amenable), $K_0$ contains a finitely generated nonamenable subgroup $K_0'\le K_0$ still fixing $x_r\in X_r$ for all $r\in I_R$.
+
+Consider the projection homomorphism $\rho:K_0'\to\Is(\RR^m)$. Since $\Is(\RR^m)=\RR^m\rtimes O(m)$ is linear over $\RR$ and $K_0'$ is finitely generated without $\Ftwo$, Tits's linear alternative \cite[Theorem~1]{Tit72} implies that $\rho(K_0')$ is virtually solvable, hence amenable. Because $K_0'$ is nonamenable, $\ker\rho$ is nonamenable and therefore contains a finitely generated nonamenable subgroup $K_1\le K_0'$ that acts trivially on $\RR^m$ (fixing a point $o_0\in\RR^m$) and still fixes $x_r\in X_r$ for all $r\in I_R$.
+
+If $I_B=\emptyset$, then $K_1$ fixes the point $(o_0,x_1,\dots,x_k)\in X'$, contradicting proper discontinuity of $\Gamma_0\curvearrowright X'$ and nonamenability (in particular infiniteness) of $K_1$. Thus $I_B\neq\emptyset$.
+
+Each factor $X_i$ ($i\in I_B$) is proper and cocompact (under $\operatorname{proj}_i(\Gamma_0)$), hence has finite geometric Tits dimension $d_i:=\dim_{\mathrm{geom}}(\tits X_i)<\infty$ by \cite[Theorem~C]{Kle99}. Consider the nonempty family of all tuples $(K',\delta,o'_0,\{x'_r\}_{r\in I_R},\{(r_i,P_i,W_i)\}_{i\in I_B})$ such that:
+\begin{itemize}
+\item $\delta\in\Gamma_0$ and $K'\le\delta K_1\delta^{-1}\le\Gamma_0$ is finitely generated and nonamenable;
+\item $K'$ fixes $o'_0\in\RR^m$ and fixes a point $x'_r\in X_r$ for every $r\in I_R$;
+\item for every $i\in I_B$, $K'$ stabilizes a closed convex product $P_i=\RR^{r_i}\times W_i\subset X_i$ ($0\le r_i\le d_i+1$) on which $K'$ acts trivially on $\RR^{r_i}$, with each $W_i$ either a single point or unbounded, and $W_i=X_i$ whenever $r_i=0$ and $W_i$ is unbounded.
+\end{itemize}
+Choose such a tuple minimizing the integer complexity
+\[
+c:=\sum_{\substack{i\in I_B\\ W_i\text{ unbounded}}}(d_i+1-r_i)\ge 0.
+\]
+Whenever $W_i$ is unbounded, properness of $W_i$ yields a geodesic ray $[0,\infty)\subset W_i$, so $\RR^{r_i}\times[0,\infty)\subset P_i\subset X_i$, which forces $d_i=\dim_{\mathrm{geom}}(\tits X_i)\ge r_i$ and hence $d_i+1-r_i\ge 1$. Consequently $c>0$ if and only if at least one $i\in I_B$ has $W_i$ unbounded; moreover $c>0$ holds here, because if every $W_i$ ($i\in I_B$) were a point then $K'$ would fix a point of $X'$, contradicting proper discontinuity of $\Gamma_0\curvearrowright X'$ and nonamenability of $K'$. Note also that $K'$ contains no $\Ftwo$ (since any $\Ftwo\le K'\le\delta K_1\delta^{-1}$ conjugates back to $\delta^{-1}\Ftwo\delta\le K_1\le K_0$).
+
+Fix a symmetric finite-support generating probability measure $\mu'$ on $K'$ (chosen fresh for this minimal tuple). We run the exact complexity-reduction step of \cite[Proof of Theorem~2.9]{MCF26} inside the full geometric ambient action $\Gamma_0\curvearrowright X'$, keeping $W_r:=\{x'_r\}$ as a bounded point factor for every $r\in I_R$:
+\begin{enumerate}
+\item[\emph{Case~2}] \emph{(some unbounded $W_j$, $j\in I_B$, has a $K'$-fixed point in $\bd W_j$):} Perform full-product parallel-set stabilization in $X'$ as summarized in~(C4)(c)(i) (from \cite[Proof of Theorem~2.9, Case~2]{MCF26}) using recentering elements $g_n\in\Gamma_0$ and Arzel\`a--Ascoli on proper $X'$: for each $i\neq j$ ($i\in I_R\cup(I_B\setminus\{j\})$) choose a basepoint $p_i\in P_i$, taking $P_i:=\{x'_i\}$ and $p_i:=x'_i$ for $i\in I_R$. The images $(g_n)_i(p_i)$ remain in a compact subset of $X_i$ (which also bounds $d_{X_i}((g_n)_i^{-1}(p_i),p_i)=d_{X_i}(p_i,(g_n)_i(p_i))$). Passing to a common subsequence, $g_n s g_n^{-1}=\gamma s\gamma^{-1}$ is constant on $\supp\mu'$ for some $\gamma\in\Gamma_0$, $(g_n)_0(o'_0)$ converges to a fixed point in $\RR^m$, and for every $i\neq j$ the coordinate isometries $(g_n)_i$ and $(g_n)_i^{-1}$ converge locally uniformly to mutually inverse surjective isometries $\psi_i$ and $\psi_i^{-1}$ of $X_i$, respectively (passing to the limit in both compositions shows $\psi_i\circ\psi_i^{-1}=\mathrm{id}_{X_i}=\psi_i^{-1}\circ\psi_i$). Thus the conjugate $\gamma K'\gamma^{-1}\le(\gamma\delta)K_1(\gamma\delta)^{-1}$ fixes $\psi_r(x'_r)\in X_r$ for every $r\in I_R$ and preserves $P_\ell':=\psi_\ell(P_\ell)=\RR^{r_\ell}\times W_\ell'$ for every $\ell\in I_B\setminus\{j\}$ (retaining $W_\ell'=X_\ell$ whenever $r_\ell=0$ and $W_\ell$ is unbounded, by surjectivity of $\psi_\ell$), while passing to a finitely generated nonamenable subgroup of the Busemann kernel stabilizes $P'_j=\RR^{r_j+1}\times W'_j\subset X_j$ (replacing $W'_j$ by its unique circumcenter if $W'_j$ is bounded) and strictly decreases $c$, contradicting minimality of $c$.
+\item[\emph{Case~3}] \emph{(some unbounded $W_j$, $j\in I_B$, has zero drift for $(K',\mu')$):} By~(C4)(c)(ii) (using Izeki's zero-drift theorem \cite[Theorem~A]{Ize23} and Tits's linear alternative \cite[Theorem~1]{Tit72} after Case~2 has excluded fixed points in $\bd W_j$), passing to a finitely generated nonamenable subgroup of $K'$ fixes a point $w_j\in W_j$ (replacing $P_j$ by $\RR^{r_j}\times\{w_j\}$ while retaining the fixed points $o'_0\in\RR^m$ and $x'_r\in X_r$ for all $r\in I_R$ and all $P_\ell$ for $\ell\in I_B\setminus\{j\}$), strictly decreasing $c$, a contradiction.
+\end{enumerate}
+Hence every unbounded $W_i$ ($i\in I_B$) has strictly positive linear drift for $(K',\mu')$ and no $K'$-fixed point in $\bd W_i$, while $K'$ fixes $o'_0\in\RR^m$, fixes $x'_r\in X_r$ for every $r\in I_R$, and fixes a point in every bounded $W_j$ ($j\in I_B$). Setting $I_+:=\{i\in I_B:W_i\text{ unbounded}\}\neq\emptyset$, every $i\in I_+$ has all diameter-$\ge\pi$ connected components of $\tits X_i$ admissible in the sense of \cite[Definition~2.8]{MCF26}. Applying the five-class terminal exclusion of \cite[Proof of Theorem~2.9]{MCF26} summarized in~(C4)(c)---keeping every $x'_r$ ($r\in I_R$) as a fixed point factor in both the full-product parallel-set stabilization of class~\textup{(iv)} ($r_i\ge 1$) and the proper-discontinuity / $\operatorname{Min}_{X'}(g)$ lift of class~\textup{(ii)} ($r_i=0$)---yields $\Ftwo\le K'\le\delta K_1\delta^{-1}$. Conjugating back by $\delta^{-1}$ gives $\delta^{-1}\Ftwo\delta\le K_1\le K_0$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of \cref{thm:subcomm}]
+Let $L\le\Gamma$ preserve a nonempty closed convex subspace $Y\subset X$ and act cocompactly on $Y$ (with $Y=X$ when $L=\Gamma$). Since $Y$ is closed in proper $X$ and $\Gamma\curvearrowright X$ is properly discontinuous, $Y$ is a proper $\mathrm{CAT}(0)$ space and $L\curvearrowright Y$ is a geometric action. If $Y$ is bounded, then $L$ (and hence $H$) is finite. Assume $Y$ is unbounded and apply \cite[Lemma~4.1]{WTA26} to $L\curvearrowright Y$: there is a minimal nonempty closed convex $L$-invariant subspace $Y'\subset Y$ splitting as
+\[
+Y'=\RR^m\times Y_1\times\dots\times Y_k\qquad(m,k\ge 0),
+\]
+where each $Y_i$ is irreducible, unbounded, and not isometric to $\RR$, and a finite-index subgroup $L_0\le L$ preserving each factor (acting geometrically on $Y'$, since cocompactness of $L\curvearrowright Y$ pushes onto $Y'$ via $\pi_{Y'}$ and $[L:L_0]<\infty$) such that each projection $L_i:=\operatorname{proj}_i(L_0)\le\Is(Y_i)$ acts cocompactly and minimally on $Y_i$ and no finite-index subgroup of $L_i$ fixes a point of $\bd Y_i$.
+
+Suppose for contradiction that $H\le L$ contains no $\Ftwo$ and is not virtually abelian. Intersect the commensurated chain $H=H_0\prec H_1\prec\dots\prec H_r=L$ with $L_0$: setting $C_j:=H_j\cap L_0$, for every $b\in C_j$ we have $C_{j-1}\cap b C_{j-1}b^{-1}=L_0\cap H_{j-1}\cap b H_{j-1}b^{-1}$, so
+\[
+[C_{j-1}:C_{j-1}\cap b C_{j-1}b^{-1}]\le[H_{j-1}:H_{j-1}\cap b H_{j-1}b^{-1}]<\infty.
+\]
+Hence $C_0\prec C_1\prec\dots\prec C_r=L_0$ is a finite commensurated chain, and $[H:C_0]\le[L:L_0]<\infty$, so $C_0$ is also neither virtually abelian nor contains $\Ftwo$.
+
+For each $i\in\{1,\dots,k\}$, the surjective projection $\operatorname{proj}_i:L_0\to L_i$ preserves commensurability: whenever $A\prec B\le L_0$ and $b\in B$, we have $\operatorname{proj}_i(A\cap bAb^{-1})\subset\operatorname{proj}_i(A)\cap\operatorname{proj}_i(b)\operatorname{proj}_i(A)\operatorname{proj}_i(b)^{-1}$, giving $[\operatorname{proj}_i(A):\operatorname{proj}_i(A)\cap\operatorname{proj}_i(b)\operatorname{proj}_i(A)\operatorname{proj}_i(b)^{-1}]\le[A:A\cap bAb^{-1}]<\infty$. Thus $C_{0,i}\prec C_{1,i}\prec\dots\prec C_{r,i}=L_i$, where $C_{j,i}:=\operatorname{proj}_i(C_j)$.
+
+Partition $\{1,\dots,k\}=I_R\sqcup I_B$, where $I_R$ is the set of indices for which $L_i$ contains a rank-one isometry of $Y_i$, and $I_B$ is the complement.
+\begin{itemize}
+\item \emph{Rank-one factors ($i\in I_R$):} We induct downward from $j=r$ to $j=0$ along $C_{0,i}\prec\dots\prec C_{r,i}=L_i$. At $j=r$, $C_{r,i}=L_i$ contains a rank-one isometry and has no finite-index subgroup fixing a point of $\bd Y_i$. At each step $j\to j-1$, if $C_{j,i}$ has bounded orbits then so does $C_{j-1,i}\le C_{j,i}$; otherwise \cref{lem:r3_commensurated} shows that either $C_{j-1,i}$ has bounded orbits, or $C_{j-1,i}$ again contains a rank-one isometry and has no finite-index subgroup fixing a point of $\bd Y_i$. At $j=0$, if $C_{0,i}$ fell into the second alternative, \cite[Lemma~4.2]{WTA26} would yield $\Ftwo\le C_{0,i}$; choosing preimages in $C_0$ of two free generators would lift this to $\Ftwo\le C_0\le H$, a contradiction. Therefore $C_{0,i}$ has bounded orbits in $Y_i$ and fixes a point $x_i\in Y_i$ for every $i\in I_R$.
+\item \emph{Non-rank-one factors ($i\in I_B$):} Under hypothesis~\textup{(2)}, every connected component of $\tits Y_i$ of diameter $\ge\pi$ is already admissible. In the unrestricted setting~\textup{(1)}, because $L_i$ acts cocompactly and minimally on irreducible unbounded $Y_i$, fixes no point of $\bd Y_i$, and contains no rank-one isometry, \cite[Theorem~1.4 and Lemma~4.3]{WTA26} imply that $\tits Y_i$ is a thick irreducible spherical building of dimension at least one (modeled on $(S^{d_i},W_i)$ for a finite spherical Coxeter group $W_i\le O(d_i+1)$, hence a single admissible connected component of class~\textup{(iii)} in \cite[Definition~2.8]{MCF26}).
+\end{itemize}
+Applying \cref{prop:mixed_factor_master} to $C_0\le L_0\curvearrowright Y'$ (which fixes $x_i\in Y_i$ for all $i\in I_R$) shows that $C_0$ is virtually abelian or contains $\Ftwo$, contradicting our assumption on $C_0$. This proves the finite commensurated chain dichotomy in both~\textup{(2)} and~\textup{(1)}. The parenthetical deductions in~\textup{(1)} follow immediately: if $N_\Gamma(H)$ or $\Comm_\Gamma(H)$ is convex-cocompact then $H\trianglelefteq N_\Gamma(H)$ or $H\prec\Comm_\Gamma(H)$ gives a chain of length~$1$, and if $H$ is commensurable to a chain-connected subgroup $H'$ then $H\cap H'$ has finite index in both, so virtual abelianness and containment of $\Ftwo$ (by Nielsen--Schreier) pass directly between $H'$ and $H$.
+\end{proof}
+
+\subsection{Corollaries and sharpness}
+
+\begin{corollary}[Algebraic and geometric consequences of \cref{thm:subcomm}]\label{cor:subcomm_consequences}
+Let $\Gamma$ act geometrically on a proper $\mathrm{CAT}(0)$ space $X$ of arbitrary flat rank.
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Centralizers of finite sets.)} For every finite subset $F\subset\Gamma$ (in particular, for every finitely generated subgroup $S\le\Gamma$), the centralizer $C_\Gamma(F)$ is convex-cocompact in $\Gamma$. Consequently, every subgroup $H\le C_\Gamma(F)$ connected to $C_\Gamma(F)$ by a finite commensurated chain is virtually abelian or contains $\Ftwo$.
+\item[\textup{(2)}] \textup{(Normalizers, commensurators, commensurability, and overgroups.)} A subgroup $H\le\Gamma$ is virtually abelian or contains $\Ftwo$ whenever any of the following holds:
+\begin{enumerate}
+\item[\textup{(a)}] $N_\Gamma(H)$ or $\Comm_\Gamma(H)$ is convex-cocompact in $\Gamma$ (in particular, has finite index in $\Gamma$);
+\item[\textup{(b)}] $H$ is commensurable with a subgroup connected by a finite commensurated chain to $\Gamma$ or to a convex-cocompact subgroup of $\Gamma$;
+\item[\textup{(c)}] $H$ contains a non-virtually-abelian subgroup $N\le\Gamma$ connected to $\Gamma$ (or to a convex-cocompact subgroup) by a finite commensurated chain (in which case $\Ftwo\le N\le H$).
+\end{enumerate}
+\item[\textup{(3)}] \textup{(Amenable radical and simple normal subgroups.)} Every amenable normal (or sub-commensurated) subgroup of $\Gamma$---in particular, the amenable radical of $\Gamma$---is virtually abelian, and every non-virtually-abelian simple normal subgroup of $\Gamma$ contains $\Ftwo$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For~\textup{(1)}, if $F=\emptyset$ then $C_\Gamma(F)=\Gamma$, which is trivially convex-cocompact (taking $Y=X$). Otherwise write $F=\{s_1,\dots,s_m\}\subset\Gamma$ (for a finitely generated subgroup $S=\langle F\rangle$, we have $C_\Gamma(S)=C_\Gamma(F)$). Fix $o\in X$ and choose $R\ge\max_{1\le i\le m} d(o,s_i o)$. Then
+\[
+Y_R:=\bigcap_{i=1}^m\bigl\{x\in X:d(x,s_i x)\le R\bigr\}
+\]
+is nonempty (containing $o$), closed, convex (by convexity of $x\mapsto d(x,s_i x)$), and $C_\Gamma(F)$-invariant. Let $K\subset X$ be a compact fundamental domain for $\Gamma\curvearrowright X$. For every $x\in Y_R$, pick $\gamma_x\in\Gamma$ with $\gamma_x x\in K$; then for each $i$, the conjugate $\gamma_x s_i\gamma_x^{-1}$ moves the point $\gamma_x x\in K$ by $d(x,s_i x)\le R$. By proper discontinuity of $\Gamma\curvearrowright X$, only finitely many $m$-tuples $(\gamma_x s_1\gamma_x^{-1},\dots,\gamma_x s_m\gamma_x^{-1})$ occur as $x$ varies over $Y_R$. Choosing one representative $x_1,\dots,x_N\in Y_R$ for each realized tuple, every $x\in Y_R$ matches some $x_t$, whence $\gamma_{x_t}^{-1}\gamma_x\in C_\Gamma(F)$ moves $x$ into the compact set $\gamma_{x_t}^{-1}K$. Thus $C_\Gamma(F)$ acts cocompactly on $Y_R$, so $C_\Gamma(F)$ is convex-cocompact, and \cref{thm:subcomm}\textup{(1)} applies.
+
+For~\textup{(2)}, part~\textup{(a)} applies \cref{thm:subcomm}\textup{(1)} to $H\trianglelefteq N_\Gamma(H)$ or $H\prec\Comm_\Gamma(H)$; part~\textup{(b)} uses that both virtual abelianness and containment of $\Ftwo$ are invariant under passing to and from finite-index subgroups (since a finite-index subgroup of $\Ftwo$ contains $\Ftwo$); and part~\textup{(c)} is immediate from \cref{thm:subcomm}\textup{(1)} applied to $N$. Part~\textup{(3)} is immediate from \cref{thm:subcomm}\textup{(1)} since amenable groups contain no $\Ftwo$ (and in fact every amenable subgroup of $\Gamma$ is already virtually abelian by (E3)).
+\end{proof}
+
+\begin{proposition}[Sharpness of commensurability in \cref{lem:r3_commensurated}]\label{prop:s_normal_sharpness}
+In \cref{lem:r3_commensurated}, the hypothesis that $K$ is commensurated in $G$ cannot be weakened to $s$-normality (i.e., $K\cap gKg^{-1}$ infinite for all $g\in G$), nor even to requiring $K\cap gKg^{-1}$ to have unbounded orbits in $Y$ for every $g\in G$.
+\end{proposition}
+
+\begin{proof}
+Let $Y=\HH^2$, $G=\PSL_2(\RR)$, and $K=\Stab_G(\xi)$ for a point $\xi\in\bd\HH^2$. Then $G$ contains rank-one hyperbolic isometries and has no finite orbit in $\bd\HH^2$ (hence no finite-index subgroup fixing a point of $\bd\HH^2$). The subgroup $K$ is isomorphic to the orientation-preserving affine group $\RR\rtimes\RR_{>0}$, which is solvable (hence $\Ftwo\not\le K$), has unbounded orbits in $\HH^2$, and fixes $\xi\in\bd\HH^2$ (violating both conclusions of \cref{lem:r3_commensurated}). Nevertheless, for every $g\in G$: if $g\xi=\xi$ then $K\cap gKg^{-1}=K$ is unbounded, and if $g\xi\neq\xi$ then $K\cap gKg^{-1}=\Stab_G(\xi)\cap\Stab_G(g\xi)$ is the one-parameter hyperbolic translation group along the geodesic line joining $\xi$ and $g\xi$, which is unbounded in $\HH^2$.
+\end{proof}
+
+\section{Decreasing convex sublevels and stationary Busemann rigidity}\label{sec:stationary}
+
+In this section we prove \cref{thm:stationary_rigidity_intro}, completely without \cite{KL20} or \cite{CLS26a,CLS26b}. Recall that for a proper $\mathrm{CAT}(0)$ space $X$, each normalized Busemann function $b_{w,o}(x):=\lim_{t\to\infty}(d(x,r_{o,w}(t))-t)$ satisfies $|b_{w,o}(x)|\le d(o,x)$, is convex and $1$-Lipschitz in $x$, is visually continuous in $w\in\bd X$ for fixed $x\in X$, obeys the cocycle identity
+\[
+b_{w,o}(hx)=b_{h^{-1}w,o}(x)+b_{w,o}(ho)\qquad(h\in\Is(X)),
+\]
+and has asymptotic slope along any unit-speed geodesic ray $\rho:[0,\infty)\to X$ with endpoint $\eta\in\bd X$ given by
+\[
+\lim_{t\to\infty}\frac{b_{w,o}(\rho(t))}{t}=-\cos\ang(w,\eta),
+\]
+where $\ang(w,\eta)=\min\{\dT(w,\eta),\pi\}\in[0,\pi]$ (so $w\mapsto-\cos\ang(w,\eta)$ is visually lower semicontinuous because $-\cos$ is increasing on $[0,\pi]$ and $\ang(\cdot,\eta)$ is visually lower semicontinuous).
+
+\subsection{Minimal carriers and decreasing convex sublevels}
+
+We first record an elementary proof that minimal closed convex invariant carriers exist whenever $X$ is proper and $H$ fixes no boundary point, without any finite-dimensionality hypothesis on $X$ or $\tits X$.
+
+\begin{lemma}[Existence of minimal carriers from properness]\label{lem:minimal_carrier_proper}
+Let $X$ be a proper $\mathrm{CAT}(0)$ space and let $H\le\Is(X)$ fix no point of $\bd X$. Then $X$ contains a minimal nonempty closed convex $H$-invariant subspace $V\subset X$.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal{C}$ be any totally ordered chain (under inclusion) of nonempty closed convex $H$-invariant subsets of $X$, and suppose for contradiction that $\bigcap_{C\in\mathcal{C}} C=\emptyset$. Fix $o\in X$. If $d(o,C)\le R$ for all $C\in\mathcal{C}$, then the compact sets $C\cap\overline{B}(o,R)$ would be nonempty with the finite intersection property, forcing $\bigcap_{C\in\mathcal{C}} C\neq\emptyset$, impossible. Thus $\sup_{C\in\mathcal{C}} d(o,C)=\infty$. Choose a sequence $C_n\in\mathcal{C}$ with $d(o,C_n)\to\infty$ and put $p_n:=\pi_{C_n}(o)\in C_n$. By properness of $X$, passing to a subsequence gives $p_{n_k}\to\zeta\in\bd X$ visually. For every $h\in H$, $H$-invariance of $C_n$ and nonexpansiveness of nearest-point projection give
+\[
+d(p_n,hp_n)=d\bigl(\pi_{C_n}(o),\pi_{C_n}(ho)\bigr)\le d(o,ho),
+\]
+which is uniformly bounded in $n$. Hence $hp_{n_k}\to\zeta$ as well, so $h\zeta=\zeta$ for all $h\in H$, contradicting the absence of an $H$-fixed point in $\bd X$. Therefore every chain has nonempty closed convex $H$-invariant intersection, and Zorn's lemma yields a minimal member $V$.
+\end{proof}
+
+\begin{lemma}[Decreasing closed convex sets with empty intersection]\label{lem:decreasing_sublevel_center}
+Let $V$ be a proper $\mathrm{CAT}(0)$ space with finite geometric Tits dimension $\dim_{\mathrm{geom}}(\tits V)<\infty$, and let $C_1\supset C_2\supset\dots$ be a decreasing sequence of nonempty closed convex subsets of $V$ with $\bigcap_{n=1}^\infty C_n=\emptyset$. Set $Z:=\bigcap_{n=1}^\infty\bd_\infty C_n\subset\bd V$. Then:
+\begin{enumerate}
+\item[\textup{(1)}] $Z$ is nonempty, visually closed (hence Tits-complete), and $\pi$-convex in $\tits V$.
+\item[\textup{(2)}] The center set
+\[
+Z^*:=\bigl\{\alpha\in Z:\ang(\alpha,\eta)\le\tfrac{\pi}{2}\text{ for all }\eta\in Z\bigr\}
+\]
+is nonempty, Tits-complete, $\pi$-convex in $\tits V$, and satisfies $\operatorname{diam}_T(Z^*)\le\pi/2$.
+\item[\textup{(3)}] $Z^*$ has a unique angular circumcenter $c(Z^*)\in Z^*\subset\bd V$, which is invariant under every isometry of $\tits V$ preserving $Z$. In particular, if $H\le\Is(V)$ preserves $Z$, then $H$ fixes $c(Z^*)\in\bd V$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Fix $q\in V$ and let $p_n:=\pi_{C_n}(q)\in C_n$. If $d(q,p_n)$ were bounded by $R$, then the nested nonempty compact sets $C_n\cap\overline{B}(q,R)$ would have nonempty intersection, contradicting $\bigcap_n C_n=\emptyset$. Hence $d(q,p_n)\to\infty$. By properness of $V$, pass to a subsequence $p_{n_k}\to\zeta\in\bd V$ visually.
+
+For any fixed $m\ge 1$ and all $n_k\ge m$, we have $p_{n_k}\in C_m$. Choosing any $x\in C_m$, the segments $[x,p_{n_k}]$ lie in closed convex $C_m$ and converge locally uniformly to the ray $r_{x,\zeta}$, so $r_{x,\zeta}\subset C_m$ and $\zeta\in\bd_\infty C_m$. Since $m$ is arbitrary, $\zeta\in Z$, showing $Z\neq\emptyset$.
+
+Now fix any $\eta\in Z$. For all sufficiently large $k$ (so that $p_{n_k}\neq q$), we have $\eta\in\bd_\infty C_{n_k}$ and $p_{n_k}\in C_{n_k}$, so the ray $r_{p_{n_k},\eta}$ lies in $C_{n_k}$. Because $p_{n_k}=\pi_{C_{n_k}}(q)$, the $\mathrm{CAT}(0)$ projection angle inequality \cite[Proposition~II.2.4(3)]{BH99} gives $\angle_{p_{n_k}}(q,r_{p_{n_k},\eta}(t))\ge\pi/2$ for all $t>0$, whence $\mathrm{CAT}(0)$ comparison yields
+\[
+d\bigl(q,r_{p_{n_k},\eta}(t)\bigr)^2\ge d(q,p_{n_k})^2+t^2\qquad(t\ge 0).
+\]
+Subtracting $t$ and letting $t\to\infty$ gives
+\[
+b_{\eta,p_{n_k}}(q)=\lim_{t\to\infty}\bigl(d(q,r_{p_{n_k},\eta}(t))-t\bigr)\ge\lim_{t\to\infty}\Bigl(\sqrt{d(q,p_{n_k})^2+t^2}-t\Bigr)=0,
+\]
+and therefore $b_{\eta,q}(p_{n_k})=-b_{\eta,p_{n_k}}(q)\le 0$. Since $b_{\eta,q}$ is convex with $b_{\eta,q}(q)=0$, we have $b_{\eta,q}\le 0$ along the entire segment $[q,p_{n_k}]$. Passing to the limit as $k\to\infty$ (using continuity of $b_{\eta,q}$ and locally uniform convergence $[q,p_{n_k}]\to r_{q,\zeta}$) gives $b_{\eta,q}(r_{q,\zeta}(t))\le 0$ for all $t\ge 0$. Dividing by $t$ and letting $t\to\infty$ yields $-\cos\ang(\eta,\zeta)\le 0$, i.e., $\ang(\zeta,\eta)\le\pi/2$. Since $\eta\in Z$ was arbitrary, $\zeta\in Z^*$, so $Z^*\neq\emptyset$.
+
+For every closed convex subset $C\subset V$, $\bd_\infty C$ is visually closed (hence Tits-closed and Tits-complete, as Tits convergence implies visual convergence) and $\pi$-convex in $\tits V$ (the Tits metric on $\tits C$ agrees with $\tits V$ below $\pi$, and geodesics of length $<\pi$ are realized by ray midpoints inside $C$). Thus $Z=\bigcap_n\bd_\infty C_n$ is visually closed, Tits-complete, and $\pi$-convex. Since each closed Tits ball $\overline{B}_T(\eta,\pi/2)$ in the $\mathrm{CAT}(1)$ space $\tits V$ is closed and $\pi$-convex, $Z^*=Z\cap\bigcap_{\eta\in Z}\overline{B}_T(\eta,\pi/2)$ is Tits-complete and $\pi$-convex. For any $\alpha,\beta\in Z^*$, since $\beta\in Z$ we have $\dT(\alpha,\beta)=\ang(\alpha,\beta)\le\pi/2$, so $\operatorname{diam}_T(Z^*)\le\pi/2$, proving~\textup{(1)} and~\textup{(2)}.
+
+Finally, by \cite[Corollary~3.2(1)]{MCF26} (which applies because $\dim_{\mathrm{geom}}(\tits V)<\infty$), $Z^*$ admits a unique angular circumcenter $c(Z^*)\in Z^*$. Every isometry of $\tits V$ preserving $Z$ preserves $Z^*$ and hence fixes $c(Z^*)$, proving~\textup{(3)}.
+\end{proof}
+
+\begin{lemma}[Bounded-below convex $\mu$-harmonic functions on a minimal carrier are constant]\label{lem:mu_harmonic_constancy}
+Let $H$ be a finitely generated group with a symmetric finite-support generating probability measure $\mu$, acting by isometries on a proper $\mathrm{CAT}(0)$ space $X$, and let $V\subset X$ be a minimal nonempty closed convex $H$-invariant subspace with $\dim_{\mathrm{geom}}(\tits V)<\infty$ and no $H$-fixed point in $\bd V$. If $F:V\to\RR$ is continuous, convex, bounded below ($m_0:=\inf_V F>-\infty$), and $\mu$-harmonic, meaning
+\[
+\sum_{h\in H}\mu(h)\,F(hx)=F(x)\qquad\text{for all }x\in V,
+\]
+then $F$ is constant on $V$.
+\end{lemma}
+
+\begin{proof}
+For each integer $n\ge 1$, put $W_n:=\{x\in V:F(x)\le m_0+1/n\}$. The sets $W_n$ are nonempty, closed, convex, and decreasing.
+
+If $\bigcap_{n=1}^\infty W_n\neq\emptyset$, then $V_0:=\{x\in V:F(x)=m_0\}$ is nonempty, closed, and convex. For any $x\in V_0$, the identity $m_0=F(x)=\sum_{h\in\supp\mu}\mu(h)F(hx)$ with $F(hx)\ge m_0$ and $\mu(h)>0$ forces $F(hx)=m_0$ for all $h\in\supp\mu$. Since $\supp\mu$ is symmetric and generates $H$, $V_0$ is $H$-invariant. By minimality of $V$, $V_0=V$, so $F\equiv m_0$.
+
+Suppose instead that $\bigcap_{n=1}^\infty W_n=\emptyset$, and set $Z:=\bigcap_{n=1}^\infty\bd_\infty W_n\subset\bd V$. We claim that $Z$ is $H$-invariant. Fix $\eta\in Z$, $h\in\supp\mu$ (so $\mu(h)>0$), and any integer $k\ge 1$. Choose an integer $n\ge k/\mu(h)$. Since $\eta\in\bd_\infty W_n$, picking $x_n\in W_n$ gives a ray $r_{x_n,\eta}\subset W_n$, so $F(r_{x_n,\eta}(t))\le m_0+1/n$ for all $t\ge 0$. By $\mu$-harmonicity and $F\ge m_0$ on $V$,
+\[
+F\bigl(h r_{x_n,\eta}(t)\bigr)-m_0\le\frac{F(r_{x_n,\eta}(t))-m_0}{\mu(h)}\le\frac{1}{\mu(h)\,n}\le\frac{1}{k}\qquad\text{for all }t\ge 0.
+\]
+Hence the ray $h\cdot r_{x_n,\eta}$ (which points toward $h\eta$) lies in $W_k$, so $h\eta\in\bd_\infty W_k$. Since $k\ge 1$ was arbitrary, $h\eta\in Z$. By symmetry and generation of $\supp\mu$, $Z$ is $H$-invariant. Applying \cref{lem:decreasing_sublevel_center}\textup{(3)} produces an $H$-fixed point $c(Z^*)\in\bd V$, a contradiction.
+\end{proof}
+
+\subsection{General compact antipodal-set ping-pong and uniform sublinearity}
+
+The next proposition isolates the dynamical orthogonality and Busemann sublinearity mechanism of \cite[Theorem~6.4(1),(3)]{MCF26} for an \emph{arbitrary} visually compact pairwise angularly antipodal invariant set $K\subset\bd X$, without referencing $K_0$, flat rank three, or stationary hitting measures.
+
+\begin{proposition}[Orthogonality-or-free-subgroup and uniform sublinearity on compact antipodal sets]\label{prop:orthog_or_free}
+Let $H$ act by isometries on a proper $\mathrm{CAT}(0)$ space $X$, and let $K\subset\bd X$ be a nonempty visually compact $H$-invariant pairwise angularly antipodal subset ($\ang(u,v)=\pi$ for distinct $u,v\in K$) with no finite $H$-orbit in $K$. Fix $o\in X$. If $\Ftwo\not\le H$, then:
+\begin{enumerate}
+\item[\textup{(1)}] $\ang(\xi,w)=\pi/2$ for every $\xi\in\Lambda(H)$ and every $w\in K$ (in particular $K\cap\Lambda(H)=\emptyset$); and
+\item[\textup{(2)}] uniform orbit-relative Busemann sublinearity holds on $K$: for every $\varepsilon>0$ there exists $R_\varepsilon<\infty$ such that
+\[
+\sup_{w\in K}|b_{w,o}(ho)|\le\varepsilon\,d(o,ho)+R_\varepsilon\qquad\text{for all }h\in H.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, suppose for contradiction that there exist $x\in\Lambda(H)$ and $w\in K$ with $\ang(x,w)\neq\pi/2$. If $\ang(x,w)<\pi/2$, choose any $w'\in K\setminus\{w\}$ (which exists since $K$ has no finite $H$-orbit); then $\ang(x,w')\ge\ang(w,w')-\ang(x,w)=\pi-\ang(x,w)>\pi/2$. Replacing $w$ by $w'$ if needed, we may assume $\ang(x,w)>\pi/2$.
+
+Choose a sequence $h_k\in H$ with $h_k o\to x$ visually. Since $d(o,h_k^{-1}o)=d(o,h_k o)\to\infty$ and $K$ is visually compact and $H$-invariant, passing to a subsequence gives $h_k^{-1}o\to x'\in\Lambda(H)$ and $h_k^{-1}w\to w_-\in K$ visually. By the $\pi$-convergence lemma for moving sequences \cite[Lemma~3.3]{STA26} (cf.\ \cite[Lemma~19]{PS09}) applied to $h_k^{-1}$,
+\[
+\ang(x',w_-)\le\pi-\ang(x,w)<\frac{\pi}{2}.
+\]
+By pairwise angular antipodality of $K$, every $u\in K\setminus\{w_-\}$ satisfies $\ang(x',u)\ge\pi-\ang(x',w_-)>\pi/2$.
+
+We claim there exists a unique $w_+\in K$ such that for every visually compact subset $C\subset K\setminus\{w_-\}$, $h_k(C)\to\{w_+\}$ uniformly in the visual topology (i.e., for every visual neighborhood $U$ of $w_+$ in $K$, $h_k(C)\subset U$ for all sufficiently large $k$). Indeed, at most one point $w_+\in K$ can satisfy $\ang(x,w_+)<\pi/2$, since two distinct such points $v_1,v_2\in K$ would obey $\ang(v_1,v_2)\le\ang(v_1,x)+\ang(x,v_2)<\pi$, impossible. If $u_k\in C$ is any sequence and $u_\infty\in K$ is any visual cluster point of $(h_k u_k)$, then passing to a subsequence with $u_k\to u\in C\subset K\setminus\{w_-\}$ and $h_k u_k\to u_\infty$, the $\pi$-convergence lemma \cite[Lemma~3.3]{STA26} applied to $h_k$ yields
+\[
+\ang(x,u_\infty)\le\pi-\ang(x',u)<\frac{\pi}{2}.
+\]
+This simultaneously proves the existence of such a $w_+\in K$ (picking any $u\in K\setminus\{w_-\}$) and shows that every visual cluster point of $(h_k u_k)$ equals $w_+$, establishing the uniform contraction $h_k(C)\to\{w_+\}$ on compact subsets $C\subset K\setminus\{w_-\}$. Symmetrically, since $\ang(x,w_+)<\pi/2$, every $v\in K\setminus\{w_+\}$ satisfies $\ang(x,v)>\pi/2$, so $h_k^{-1}(C')\to\{w_-\}$ uniformly on every visually compact subset $C'\subset K\setminus\{w_+\}$.
+
+If $w_+=w_-$, since $H$ has no finite orbit in $K$, pick $b\in H$ with $b w_+\neq w_-$ and replace $h_k$ by $a_k:=b h_k$; then $a_k$ uniformly contracts compact subsets of $K\setminus\{w_-\}$ to $b w_+$, and $a_k^{-1}$ uniformly contracts compact subsets of $K\setminus\{b w_+\}$ to $w_-$. Relabeling $w_+$ as $b w_+$, we have distinct $w_+\neq w_-\in K$ and a sequence $a_k\in H$ with $a_k(C)\to\{w_+\}$ uniformly on compacta $C\subset K\setminus\{w_-\}$ and $a_k^{-1}(C')\to\{w_-\}$ uniformly on compacta $C'\subset K\setminus\{w_+\}$.
+
+Because $w_+$ and $w_-$ have infinite $H$-orbits, the set $\{c\in H:c\{w_+,w_-\}\cap\{w_+,w_-\}\neq\emptyset\}$ is a union of at most four cosets of infinite-index point stabilizers, so by Neumann's lemma \cite{Neu54} there exists $c\in H$ such that $c w_+, c w_-, w_+, w_-$ are four pairwise distinct points of $K$. Because $K$ is infinite (no finite orbit), choose $u_0\in K\setminus\{w_+,w_-,c w_+,c w_-\}$ and compact visual neighborhoods $V_+,V_-\subset K$ of $w_+,w_-$ such that $V_+$, $V_-$, $c V_+$, $c V_-$, and $\{u_0\}$ are pairwise disjoint. For sufficiently large $k$, since $K\setminus V_-$ is contained in the visually compact set $K\setminus\operatorname{int}_K(V_-)\subset K\setminus\{w_-\}$ and $K\setminus V_+$ is contained in the visually compact set $K\setminus\operatorname{int}_K(V_+)\subset K\setminus\{w_+\}$, uniform contraction on compacta implies that $a:=a_k$ satisfies $a(K\setminus V_-)\subset V_+$ and $a^{-1}(K\setminus V_+)\subset V_-$, while $d:=c a c^{-1}$ satisfies $d(K\setminus c V_-)\subset c V_+$ and $d^{-1}(K\setminus c V_+)\subset c V_-$. By induction on word length, every nontrivial reduced word in $a^{\pm 1},d^{\pm 1}$ maps $u_0$ into $V_+\cup V_-\cup c V_+\cup c V_-$, which does not contain $u_0$. Thus $\langle a,d\rangle\cong\Ftwo\le H$, a contradiction. This proves~\textup{(1)}.
+
+For~\textup{(2)}, it suffices to show that for every sequence $w_k\in K$ and $h_k\in H$ with $r_k:=d(o,h_k o)\to\infty$, we have $b_{w_k,o}(h_k o)/r_k\to 0$. Passing to an arbitrary subsequence and then a further subsequence, we may assume $w_k\to w\in K$ and $h_k o\to\xi\in\Lambda(H)$ visually. Let $c_k:[0,r_k]\to X$ be the unit-speed geodesic segment from $o$ to $h_k o$. For any fixed $t>0$ and all $k$ with $r_k>t$, convexity of $b_{w_k,o}$ along $c_k$ and $b_{w_k,o}(o)=0$ give
+\[
+\frac{b_{w_k,o}(h_k o)}{r_k}\ge\frac{b_{w_k,o}(c_k(t))}{t}.
+\]
+Because $c_k(t)\to r_{o,\xi}(t)$ in $X$, $w_k\to w$ visually, and $(w,x)\mapsto b_{w,o}(x)$ is jointly continuous on $\bd X\times X$ (since $b_{w,o}$ is $1$-Lipschitz in $x$ and visually continuous in $w$), letting $k\to\infty$ gives
+\[
+\liminf_{k\to\infty}\frac{b_{w_k,o}(h_k o)}{r_k}\ge\frac{b_{w,o}(r_{o,\xi}(t))}{t}.
+\]
+Letting $t\to\infty$ and using~\textup{(1)} yields $\liminf_{k\to\infty} b_{w_k,o}(h_k o)/r_k\ge-\cos\ang(w,\xi)=-\cos(\pi/2)=0$. Since the original subsequence was arbitrary, this proves $\liminf_{k\to\infty} b_{w_k,o}(h_k o)/r_k\ge 0$ for every sequence $(w_k,h_k)\in K\times H$ with $r_k=d(o,h_k o)\to\infty$. Applying this general lower bound to $(h_k^{-1}w_k,h_k^{-1})\in K\times H$ via the cocycle identity $b_{w_k,o}(h_k o)=-b_{h_k^{-1}w_k,o}(h_k^{-1}o)$ (with $d(o,h_k^{-1}o)=r_k$) yields $\limsup_{k\to\infty} b_{w_k,o}(h_k o)/r_k\le 0$. Thus $b_{w_k,o}(h_k o)/r_k\to 0$, proving~\textup{(2)}.
+\end{proof}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:stationary_rigidity_intro}}{Theorem 1.2}}
+
+We first verify basepoint invariance of the averaged Busemann drift $\kappa_\mu(\lambda)$. For any symmetric finite-support probability measure $\mu$ on $H$ and $\mu$-stationary Borel probability measure $\lambda$ on compact $H$-invariant $K\subset\bd X$, symmetry of $\mu$ ($\mu(h)=\mu(h^{-1})$) yields the inverse-stationarity identity
+\begin{equation}\label{eq:inv_stat}
+\sum_{h\in H}\mu(h)\,(h^{-1})_*\lambda=\sum_{k\in H}\mu(k^{-1})\,k_*\lambda=\sum_{k\in H}\mu(k)\,k_*\lambda=\lambda.
+\end{equation}
+For any two basepoints $p,q\in X$, the cocycle identity $b_{w,q}(hq)=b_{w,p}(hq)-b_{w,p}(q)=b_{h^{-1}w,p}(q)+b_{w,p}(hp)-b_{w,p}(q)$ and \eqref{eq:inv_stat} give
+\begin{align*}
+\sum_{h\in H}\mu(h)\int_K b_{w,q}(hq)\,d\lambda(w)
+&=\sum_{h\in H}\mu(h)\int_K b_{w,p}(hp)\,d\lambda(w)\\
+&\quad+\sum_{h\in H}\mu(h)\int_K b_{h^{-1}w,p}(q)\,d\lambda(w)-\int_K b_{w,p}(q)\,d\lambda(w)\\
+&=\sum_{h\in H}\mu(h)\int_K b_{w,p}(hp)\,d\lambda(w).
+\end{align*}
+Thus $\kappa_\mu(\lambda)$ does not depend on the choice of basepoint $o\in X$, and we may normalize at $o\in V$.
+
+\begin{proof}[Proof of \cref{thm:stationary_rigidity_intro}]
+We first prove~\textup{(1)}. Let $A:=\supp\lambda\subset K$. For every $h\in\supp\mu$, $\mu(h)>0$ and $1=\lambda(A)=\sum_{g\in\supp\mu}\mu(g)\lambda(g^{-1}A)$ force $\lambda(h^{-1}A)=1$, hence $A\subset h^{-1}A$ (as $h^{-1}A$ is visually closed), i.e., $hA\subset A$. By symmetry and generation of $\supp\mu$, $A$ is visually compact and $H$-invariant.
+
+Define $F_\lambda:X\to\RR$ by
+\[
+F_\lambda(x):=\int_A b_{w,o}(x)\,d\lambda(w).
+\]
+Since $|b_{w,o}(x)|\le d(o,x)$ and each $b_{w,o}$ is convex, $1$-Lipschitz, and visually continuous in $w$, the function $F_\lambda$ is finite, convex, $1$-Lipschitz, and satisfies $F_\lambda(o)=0$. By the Busemann cocycle identity and \eqref{eq:inv_stat},
+\begin{equation}\label{eq:F_lambda_drift}
+\sum_{h\in H}\mu(h)\,F_\lambda(hx)
+=\int_A b_{u,o}(x)\,d\Bigl(\sum_{h\in H}\mu(h)(h^{-1})_*\lambda\Bigr)(u)+\kappa_\mu(\lambda)
+=F_\lambda(x)+\kappa_\mu(\lambda)
+\end{equation}
+for all $x\in X$.
+
+\emph{Step 1: Nonnegative slopes and lower boundedness of $F_\lambda|_V$ (proving $\kappa_\mu(\lambda)\ge 0$).}
+For any unit-speed geodesic ray $\rho:[0,\infty)\to V$ with endpoint $\eta\in\bd V$, we have $|b_{w,o}(\rho(t))/t|\le 1+d(o,\rho(0))/t$, so dominated convergence gives the asymptotic slope
+\[
+s(\eta):=\lim_{t\to\infty}\frac{F_\lambda(\rho(t))}{t}=\int_A\bigl(-\cos\ang(w,\eta)\bigr)\,d\lambda(w),
+\]
+independent of the starting point of $\rho$. Because $A\subset K$ is pairwise angularly antipodal, at most one point $w\in A$ can satisfy $\ang(w,\eta)<\pi/2$ (two distinct such points $w,w'$ would obey $\ang(w,w')\le\ang(w,\eta)+\ang(\eta,w')<\pi$, a contradiction). Since $\lambda$ is nonatomic, $-\cos\ang(w,\eta)\ge 0$ for $\lambda$-a.e.\ $w\in A$, so $s(\eta)\ge 0$ for all $\eta\in\bd V$.
+
+Furthermore, we identify the zero-slope set $Z_0:=\{\eta\in\bd V:s(\eta)=0\}$: if $s(\eta)=0$, then $-\cos\ang(w,\eta)=0$ for $\lambda$-a.e.\ $w\in A$, so the subset $U_+(\eta):=\{w\in A:\ang(w,\eta)>\pi/2\}$ has $\lambda(U_+(\eta))=0$. By visual lower semicontinuity of $\ang(\cdot,\eta)$, $U_+(\eta)$ is relatively visually open in $A=\supp\lambda$, forcing $U_+(\eta)=\emptyset$, i.e., $\ang(w,\eta)\le\pi/2$ for all $w\in A$. Conversely, if $\ang(w,\eta)\le\pi/2$ for all $w\in A$, then by pairwise antipodality and nonatomicity $\ang(w,\eta)=\pi/2$ for $\lambda$-a.e.\ $w\in A$, so $s(\eta)=0$. Therefore
+\[
+Z_0=\bd V\cap\bigcap_{w\in A}\overline{B}_T(w,\pi/2),
+\]
+which is $H$-invariant because both $\bd V$ and $A$ are $H$-invariant.
+
+We claim that $\inf_V F_\lambda>-\infty$. Suppose for contradiction that $\inf_V F_\lambda=-\infty$, and set $Q_n:=\{x\in V:F_\lambda(x)\le -n\}$ for $n\ge 1$. Then $Q_1\supset Q_2\supset\dots$ are nonempty, closed, convex, and $\bigcap_{n=1}^\infty Q_n=\emptyset$. For every $n\ge 1$, we verify $\bd_\infty Q_n=Z_0$: if $\eta\in\bd_\infty Q_n$, a ray in $Q_n$ toward $\eta$ has $s(\eta)\le 0$, hence $s(\eta)=0$ (i.e., $\eta\in Z_0$); conversely, if $\eta\in Z_0$ (so $s(\eta)=0$) and $x\in Q_n$, then $t\mapsto F_\lambda(r_{x,\eta}(t))$ is convex on $[0,\infty)$ with asymptotic slope $0$, hence nonincreasing (every secant slope is bounded above by the asymptotic slope), so $F_\lambda(r_{x,\eta}(t))\le F_\lambda(x)\le -n$ for all $t\ge 0$ and $\eta\in\bd_\infty Q_n$. Thus $\bigcap_{n=1}^\infty\bd_\infty Q_n=Z_0$ is $H$-invariant, and \cref{lem:decreasing_sublevel_center}\textup{(3)} produces an $H$-fixed point in $\bd V$, contradicting our hypothesis.
+
+Hence $m_0:=\inf_V F_\lambda>-\infty$. Letting $W_n=g_n\cdots g_1$ be the left random walk with i.i.d.\ increments $g_i\sim\mu$, iterating \eqref{eq:F_lambda_drift} by conditioning on $W_{n-1}$ gives
+\[
+\EE[F_\lambda(W_n o)]=F_\lambda(o)+n\kappa_\mu(\lambda)=n\kappa_\mu(\lambda)\ge m_0\qquad\text{for all }n\ge 1.
+\]
+Dividing by $n$ and letting $n\to\infty$ yields $\kappa_\mu(\lambda)\ge 0$.
+
+\emph{Step 2: Zero-drift rigidity.}
+If $b_{w,o}|_V\equiv 0$ for all $w\in A$, then $b_{w,o}(ho)=0$ for all $h\in H$ (since $ho\in V$) and all $w\in A$, so $\kappa_\mu(\lambda)=0$ trivially. Conversely, assume $\kappa_\mu(\lambda)=0$. Then \eqref{eq:F_lambda_drift} shows that $F_\lambda|_V$ is continuous, convex, bounded below (Step~1), and $\mu$-harmonic. By \cref{lem:mu_harmonic_constancy}, $F_\lambda|_V$ is constant; since $F_\lambda(o)=0$, we have $F_\lambda|_V\equiv 0$.
+
+Fix arbitrary $x,y\in V$ and $t\in[0,1]$, and set $D(w):=(1-t)b_{w,o}(x)+t b_{w,o}(y)-b_{w,o}([x,y]_t)$ for $w\in A$. Then $D\ge 0$ by convexity, $D$ is visually continuous on $A$, and $\int_A D\,d\lambda=(1-t)F_\lambda(x)+t F_\lambda(y)-F_\lambda([x,y]_t)=0$. Since $A=\supp\lambda$, this forces $D(w)=0$ for all $w\in A$. Hence every $b_{w,o}|_V$ ($w\in A$) is affine along geodesics in $V$.
+
+Next, fix any unit-speed geodesic ray $\rho:[0,\infty)\to V$ with endpoint $\eta\in\bd V$. By affineness of $b_{w,o}|_V$, we have $b_{w,o}(\rho(t))=b_{w,o}(\rho(0))+t\,a(w)$, where
+\[
+a(w):=b_{w,o}(\rho(1))-b_{w,o}(\rho(0))=-\cos\ang(w,\eta)
+\]
+is now visually \emph{continuous} in $w\in A$. As in Step~1, pairwise antipodality of $A$ and nonatomicity of $\lambda$ give $a(w)\ge 0$ for $\lambda$-a.e.\ $w\in A$, while constancy of $F_\lambda|_V$ gives $\int_A a\,d\lambda=0$. Thus $a=0$ $\lambda$-a.e., and continuity on $A=\supp\lambda$ yields $a(w)=0$ for all $w\in A$. Hence every $b_{w,o}|_V$ ($w\in A$) is constant on every geodesic ray in $V$.
+
+We next show that every $b_{w,o}|_V$ ($w\in A$) is bounded on $V$. Fix $w\in A$. Because $b_{w,o}|_V$ is affine, the superlevel sets $C_n:=\{x\in V:b_{w,o}(x)\ge n\}$ are closed and convex. If $b_{w,o}|_V$ were unbounded above, then $C_1\supset C_2\supset\dots$ would be nonempty with $\bigcap_n C_n=\emptyset$, and by ray-constancy every ray in $V$ starting in $C_n$ would remain in $C_n$, giving $\bd_\infty C_n=\bd V$ for all $n$. Since $\bigcap_n\bd_\infty C_n=\bd V$ is $H$-invariant, \cref{lem:decreasing_sublevel_center}\textup{(3)} would produce an $H$-fixed point in $\bd V$, a contradiction. Applying the same argument to the affine ray-constant function $-b_{w,o}|_V$ shows that $b_{w,o}|_V$ is also bounded below.
+
+Therefore, for every $w\in A$, the quantities
+\begin{align*}
+c(w)&:=\inf_{x\in V}b_{w,o}(x), & C(w)&:=\sup_{x\in V}b_{w,o}(x),\\
+m(w)&:=\frac{c(w)+C(w)}{2}, & R(w)&:=C(w)-c(w)
+\end{align*}
+are finite ($R(w)\in[0,\infty)$). Because proper $V$ is separable, choosing a countable dense subset $\{v_k\}_{k\ge 1}\subset V$ yields $c(w)=\inf_k b_{w,o}(v_k)$ and $C(w)=\sup_k b_{w,o}(v_k)$, so $c,C,m,R$ are visual-Borel functions on $A$. By $H$-invariance of $V$ and the cocycle identity $b_{w,o}(hx)=b_{h^{-1}w,o}(x)+b_{w,o}(ho)$, we have for all $h\in H$ and $w\in A$:
+\[
+m(w)=m(h^{-1}w)+b_{w,o}(ho),\qquad R(w)=R(h^{-1}w),
+\]
+and hence the exact cocycle cancellation
+\begin{equation}\label{eq:cocycle_cancel}
+b_{w,o}(hx)-m(w)=b_{h^{-1}w,o}(x)-m(h^{-1}w).
+\end{equation}
+Define the normalized energy $\widetilde{g}:V\to[0,1/4]$ by
+\[
+\widetilde{g}(x):=\int_A\frac{\bigl(b_{w,o}(x)-m(w)\bigr)^2}{1+R(w)^2}\,d\lambda(w).
+\]
+Since $|b_{w,o}(x)-m(w)|\le R(w)/2$ for all $x\in V$ and $w\in A$, the integrand is bounded between $0$ and $\frac{R(w)^2}{4(1+R(w)^2)}\le\frac{1}{4}$, so $0\le\widetilde{g}(x)\le\frac{1}{4}$. Moreover,
+\[
+\frac{\bigl|(b_{w,o}(x)-m(w))^2-(b_{w,o}(y)-m(w))^2\bigr|}{1+R(w)^2}\le\frac{R(w)}{1+R(w)^2}\,d(x,y)\le\frac{1}{2}d(x,y),
+\]
+so $\widetilde{g}$ is $\frac{1}{2}$-Lipschitz (in particular continuous). For each $w\in A$, $x\mapsto b_{w,o}(x)-m(w)$ is affine on $V$, so its square is convex, hence $\widetilde{g}$ is convex on $V$. By \eqref{eq:cocycle_cancel}, $H$-invariance of $R$, and inverse-stationarity \eqref{eq:inv_stat},
+\[
+\sum_{h\in H}\mu(h)\,\widetilde{g}(hx)
+=\sum_{h\in H}\mu(h)\int_A\frac{\bigl(b_{h^{-1}w,o}(x)-m(h^{-1}w)\bigr)^2}{1+R(h^{-1}w)^2}\,d\lambda(w)
+=\widetilde{g}(x)
+\]
+for all $x\in V$. By \cref{lem:mu_harmonic_constancy}, $\widetilde{g}$ is constant on $V$.
+
+For any $x,y\in V$ with midpoint $p=[x,y]_{1/2}\in V$, affineness of each $b_{w,o}|_V$ and the scalar parallelogram identity give
+\[
+\widetilde{g}(p)=\frac{\widetilde{g}(x)+\widetilde{g}(y)}{2}-\frac{1}{4}\int_A\frac{|b_{w,o}(x)-b_{w,o}(y)|^2}{1+R(w)^2}\,d\lambda(w).
+\]
+Constancy of $\widetilde{g}$ forces the integral to vanish. Because the weight $(1+R(w)^2)^{-1}$ is strictly positive everywhere on $A$, we get $b_{w,o}(x)=b_{w,o}(y)$ for $\lambda$-a.e.\ $w\in A$, and visual continuity on $A=\supp\lambda$ upgrades this to $b_{w,o}(x)=b_{w,o}(y)$ for all $w\in A$. Setting $y=o\in V$ yields $b_{w,o}|_V\equiv 0$ for every $w\in A$.
+
+\emph{Step 3: Exact half-line embedding and moving-cone dimension drop.}
+Fix any $w\in A$, write $b:=b_{w,o}$ (so $b|_V\equiv 0$), and for $x\in V$ let $r_x:[0,\infty)\to X$ be the unit-speed ray from $x$ toward $w$. Take distinct $x,y\in V$ with $L:=d(x,y)>0$, and fix $T>0$, setting $x_T:=r_x(T)$ and $y_T:=r_y(T)$.
+
+First, for every $z\in V$ and $t\ge 0$, the $1$-Lipschitz property of $b$ gives $d(r_x(t),z)\ge |b(r_x(t))-b(z)|=t=d(r_x(t),x)$, so $\pi_V(r_x(t))=x$ (and similarly $\pi_V(r_y(t))=y$). Nonexpansiveness of $\pi_V$ yields $d(r_x(t),r_y(t))\ge L$, while asymptoticity of $r_x$ and $r_y$ in the $\mathrm{CAT}(0)$ space $X$ yields $d(r_x(t),r_y(t))\le L$; thus $D(t):=d(r_x(t),r_y(t))\equiv L$ for all $t\ge 0$. Moreover, since $\pi_V(r_x(t))=x$ and $\pi_V(r_y(t))=y$ for all $t>0$, the $\mathrm{CAT}(0)$ projection angle inequality \cite[Proposition~II.2.4(3)]{BH99} gives $\angle_x(w,y)\ge\pi/2$ and $\angle_y(w,x)\ge\pi/2$.
+
+Second, along the unit-speed upper segment $\gamma:[0,L]\to X$ from $x_T$ to $y_T$, convexity of $b$ and $b(x_T)=b(y_T)=-T$ imply $b(\gamma(s))\le -T=b(x_T)$ for all $s\in[0,L]$. Letting $a_T:=\angle_{x_T}(w,y_T)$ and $b_T:=\angle_{y_T}(w,x_T)$ denote the angles with the forward rays to $w$, for any $s\in(0,L)$ and $R>0$ the $\mathrm{CAT}(0)$ comparison-angle inequality $\widetilde{\angle}_{x_T}(r_x(T+R),\gamma(s))\ge a_T$ yields
+\[
+d\bigl(\gamma(s),r_x(T+R)\bigr)-R\ge\sqrt{R^2-2Rs\cos a_T+s^2}-R\xrightarrow{R\to\infty}-s\cos a_T,
+\]
+so $0\ge b(\gamma(s))-b(x_T)\ge -s\cos a_T$, giving $\cos a_T\ge 0$ (i.e., $a_T\le\pi/2$), and symmetrically $\cos b_T\ge 0$ (i.e., $b_T\le\pi/2$). On the other hand, letting $m=\gamma(L/2)$ be the midpoint of $[x_T,y_T]$, the triangle inequality gives
+\[
+L=D(T+h)=d\bigl(r_x(T+h),r_y(T+h)\bigr)\le d\bigl(r_x(T+h),m\bigr)+d\bigl(m,r_y(T+h)\bigr)
+\]
+for every $h>0$; subtracting $L=d(x_T,m)+d(m,y_T)$, dividing by $h$, and letting $h\to 0^+$ via the single-point first-variation formula \cite[Corollary~II.3.6]{BH99} yields
+\[
+0\le-\cos\angle_{x_T}(w,m)-\cos\angle_{y_T}(w,m)=-\cos a_T-\cos b_T.
+\]
+Because both cosines are nonnegative, we obtain $a_T=b_T=\pi/2$. Since the forward ray from $x_T$ to $w$ and the backward segment $[x_T,x]$ form angle $\pi$ at $x_T$, the triangle inequality for Alexandrov angles yields $\angle_{x_T}(x,y_T)\ge\pi-a_T=\pi/2$, and symmetrically $\angle_{y_T}(y,x_T)\ge\pi/2$.
+
+Thus all four interior angles of the geodesic quadrilateral $(x,y,y_T,x_T)$ are at least $\pi/2$. By the Flat Quadrilateral Theorem \cite[Proposition~II.2.11]{BH99}, $(x,y,y_T,x_T)$ bounds an isometrically embedded Euclidean rectangle $[0,L]\times[0,T]\subset X$. For any $s,t\ge 0$, taking $T\ge\max\{s,t\}$ gives the exact product distance formula
+\[
+d_X\bigl(r_x(s),r_y(t)\bigr)^2=d_X(x,y)^2+(s-t)^2,
+\]
+which also holds trivially when $x=y$ because $r_x$ is a unit-speed geodesic ray. Hence $\Psi:V\times[0,\infty)\to X$, $\Psi(x,t)=r_x(t)$, is an isometric embedding.
+
+For any basepoints $v_n\in V$, scales $s_n\to\infty$, and non-principal ultrafilter $\omega$, the map $([x_n],t)\mapsto[\Psi(x_n,s_n t)]$ is a well-defined isometric embedding $V_\omega\times[0,\infty)\hookrightarrow X_\omega$. If every compact subset of $X_\omega$ has covering dimension at most $D<\infty$, then for every nonempty compact $Q\subset V_\omega$, the compact product $Q\times[0,1]$ embeds into $X_\omega$ (hence $\dim_{\mathrm{cov}}(Q)\le\dim_{\mathrm{cov}}(Q\times[0,1])\le D<\infty$), so the compact interval-product theorem for covering dimension \cite[Section~VIII.4]{HW41} gives $\dim_{\mathrm{cov}}(Q)+1=\dim_{\mathrm{cov}}(Q\times[0,1])\le D$, whence $\dim_{\mathrm{cov}}(Q)\le D-1$. In particular, when $\Is(X)$ acts cocompactly on $X$ of flat rank at most $D$, recentering $v_n$ into a fixed compact fundamental domain via ambient isometries (which need not preserve $V$) identifies the moving-basepoint cone $X_\omega$ with a fixed-basepoint asymptotic cone of $X$, whose compact topological dimension is at most $D$ by Kleiner's theorem \cite[Theorem~C]{Kle99}; hence every moving-basepoint cone $V_\omega$ has compact topological dimension at most $D-1$. This completes the proof of~\textup{(1)}.
+
+For~\textup{(2)}, assume $\Ftwo\not\le H$. By \cref{prop:orthog_or_free}, $\Lambda(H)\subset K^\perp$ and uniform orbit-relative Busemann sublinearity holds on $K$: for every $\varepsilon>0$ there is $R_\varepsilon<\infty$ with $\sup_{w\in K}|b_{w,o}(ho)|\le\varepsilon\,d(o,ho)+R_\varepsilon$ for all $h\in H$. Because $K$ is nonempty and visually compact, the continuous affine averaging map $\lambda\mapsto\sum_{h\in H}\mu(h)\,h_*\lambda$ on the weak*-compact convex set $\mathcal{P}(K)$ admits a fixed point (a $\mu$-stationary probability measure $\lambda$ on $K$). Any such $\lambda$ is nonatomic: if $\lambda$ had atoms, the nonempty finite set of atoms of maximal mass $a>0$ would be $H$-invariant by stationarity and symmetry of $\mu$, contradicting the absence of finite $H$-orbits in $K$. Setting $C:=\max_{h\in\supp\mu}d(o,ho)$, the left random walk $W_n=g_n\cdots g_1$ obeys $d(o,W_n o)\le nC$, so
+\[
+n|\kappa_\mu(\lambda)|=\bigl|\EE[F_\lambda(W_n o)]\bigr|\le\EE\Bigl[\sup_{w\in K}|b_{w,o}(W_n o)|\Bigr]\le\varepsilon nC+R_\varepsilon.
+\]
+Dividing by $n$, letting $n\to\infty$, and then letting $\varepsilon\to 0^+$ yields $\kappa_\mu(\lambda)=0$, and~\textup{(1)} applies.
+\end{proof}
+
+\section{Flat rank three: compact antipodal sets, elimination of Branch~(I), and Branch~(II) geometry}\label{sec:rank3}
+
+\subsection{Proof of \texorpdfstring{\cref{thm:rank3_main}(1)--(2)}{Theorem 1.3(1)--(2)}}
+
+\begin{proof}[Proof of \cref{thm:rank3_main}\textup{(1)}--\textup{(2)}]
+For~\textup{(1)}, suppose for contradiction that $H\le\Gamma$ preserves a nonempty visually compact pairwise angularly antipodal subset $K\subset\bd X$ and is neither virtually abelian nor contains $\Ftwo$. By (E3), $H$ is nonamenable, so $H$ contains a finitely generated nonamenable subgroup $H_0\le H$, which still preserves $K$ and contains no $\Ftwo$. By \cite[Theorem~1.3(1) and Theorem~4.3(2)]{STA26b} (in flat rank at most three, metric-current-free via~(C3)), $H_0$ has no finite orbit in $\bd X$---in particular, $H_0$ fixes no point of $\bd X$ and has no finite orbit in $K$ (so $K$ is automatically infinite).
+
+By \cref{lem:minimal_carrier_proper}, $X$ contains a minimal nonempty closed convex $H_0$-invariant carrier $V\subset X$; since $\bd V\subset\bd X$, $H_0$ fixes no point of $\bd V$, and $\dim_{\mathrm{geom}}(\tits V)\le\dim_{\mathrm{geom}}(\tits X)\le 2<\infty$ by \cite[Theorem~C]{Kle99}. Choosing any symmetric finite-support generating probability measure $\mu$ on $H_0$, \cref{thm:stationary_rigidity_intro}\textup{(2)} (applied with ambient flat rank $D\le 3$) implies that every moving-basepoint asymptotic cone $V_\omega$ has compact topological dimension at most $2$. Applying the non-cocompact low-rank carrier theorem \cite[Theorem~2.6]{MCF26} to $H_0\curvearrowright V\subset X$ yields that $H_0$ is virtually abelian or contains $\Ftwo$, contradicting the choice of $H_0$. This proves~\textup{(1)}.
+
+For~\textup{(2)}, let $H\le\Gamma$ be finitely generated nonamenable without $\Ftwo$, with hitting support $S=\supp\nu\subset C$ (note that in ambient flat rank at most two no such subgroup $H$ exists by~(C4)(a) applied to $W=X$, cf.\ \cite[Theorem~1.1]{STA26}, so parts~\textup{(2)} and~\textup{(3)} are vacuous unless $X$ has flat rank exactly three), and suppose for contradiction that $K_0\neq\emptyset$. By \cite[Theorem~5.3]{MCF26}, $K_0$ is visually compact, $H$-invariant, infinite, and pairwise angularly antipodal ($\dT(w,w')=\pi$ for distinct $w,w'\in K_0$). Applying~\textup{(1)} to $K=K_0$ gives a contradiction. Hence $K_0=\emptyset$.
+
+Finally, consider the function $r(w):=\sup_{\eta\in S}\ang(w,\eta)$ on $\bd X$. Since each $\ang(\cdot,\eta)$ is visually lower semicontinuous, $r$ is visually lower semicontinuous on the visually compact space $\bd X$, and therefore attains its minimum $\rho_S:=\min_{w\in\bd X} r(w)$. Because $K_0=\{w\in\bd X:r(w)\le\pi/2\}=\emptyset$, we have $\rho_S>\pi/2$. Moreover, $\rho_S$ is attained in the connected component $C$ of $\tits X$ containing $S$: if $\rho_S<\pi$, any minimizer $w_*\in\bd X$ has $\ang(w_*,\eta)<\pi$ for $\eta\in S$, forcing $w_*\in C$; if $\rho_S=\pi$, then every point of $C$ attains $\rho_S=\pi$.
+\end{proof}
+
+\subsection{Residual Branch~(II) geometry: duality, potential properness, and sublevel boundaries}
+
+Throughout this subsection, let $\Gamma\curvearrowright X$ be geometric of flat rank at most three (necessarily equal to three whenever a subgroup $H$ as below exists, by~(C4)(a) applied to $W=X$) and let $H\le\Gamma$ be finitely generated nonamenable without $\Ftwo$, with symmetric finite-support generating measure $\mu$, positive linear drift $\ell_\mu>0$, $\mu$-stationary hitting measure $\nu$ (supported on $S=\supp\nu\subset C$), minimal visually compact $H$-invariant $M\subset S$ of constancy angle $\theta_M\in[\pi/2,\pi]$, and minimal closed convex $H$-invariant carrier $V\subset X$ with basepoint $o\in V$ (so $S\subset\bd V$). By \cref{thm:rank3_main}\textup{(2)}, $K_0=\emptyset$ unconditionally. Recall from \cite[Lemma~2.1]{STA26b} that $(\nu\times\nu)(\{\ang=\pi\})=1$ (so $\nu$ is nonatomic).
+
+\begin{proposition}[Full support duality and exclusion of rank-one joining lines]\label{prop:duality_no_rankone}
+Every pair $(\xi,\zeta)\in S\times S$ is $H$-dual. Consequently, no geodesic line $\ell\subset V$ joining two points of $S$ is rank-one in $V$: its parallel set $P_V(\ell)=\RR\times Y_\ell\subset V$ satisfies $\bd Y_\ell\neq\emptyset$.
+\end{proposition}
+
+\begin{proof}
+Let $Z_n=g_1\cdots g_n$ be the right random walk on $H$ with i.i.d.\ increments $g_i\sim\mu$, so that $Z_n^{-1}=g_n^{-1}\cdots g_1^{-1}$. The right random walk $(Z_n o)$ converges visually almost surely in $\overline{V}$ to a random boundary point with law $\nu$. We claim that the joint law of $(Z_n o,Z_n^{-1}o)$ on the compact space $\overline{V}\times\overline{V}$ converges weakly to $\nu\otimes\nu$.
+
+Let $\varphi,\psi\in C(\overline{V})$ be continuous (hence bounded on compact $\overline{V}$). Because $g_1,\dots,g_n$ are i.i.d.\ with symmetric law $\mu$, for every $n\ge N\ge 1$ the reversed tuple $(g_n^{-1},g_{n-1}^{-1},\dots,g_1^{-1})$ has the same joint distribution as $(g_1,g_2,\dots,g_n)$; consequently
+\[
+\bigl(Z_n^{-1}o,\,g_n^{-1}\cdots g_{n-N+1}^{-1}o\bigr)\stackrel{d}{=}(Z_n o,\,Z_N o),
+\]
+which yields the exact identity
+\[
+\EE\bigl|\psi(Z_n^{-1}o)-\psi(g_n^{-1}\cdots g_{n-N+1}^{-1}o)\bigr|=\EE\bigl|\psi(Z_n o)-\psi(Z_N o)\bigr|\qquad(n\ge N).
+\]
+Given $\varepsilon>0$, almost-sure visual convergence of the right walk $(Z_n o)$ together with bounded convergence yields $N\ge 1$ such that for all $n\ge N$,
+\[
+\EE\bigl|\varphi(Z_n o)-\varphi(Z_N o)\bigr|<\varepsilon,\qquad
+\EE\bigl|\psi(Z_n^{-1}o)-\psi(g_n^{-1}\cdots g_{n-N+1}^{-1}o)\bigr|=\EE\bigl|\psi(Z_n o)-\psi(Z_N o)\bigr|<\varepsilon.
+\]
+For every $n>2N$, the random variables $Z_N=g_1\cdots g_N$ and $g_n^{-1}\cdots g_{n-N+1}^{-1}$ depend on disjoint blocks of i.i.d.\ increments and are therefore independent, with identical law $\mu^{*N}$. Hence
+\[
+\EE\bigl[\varphi(Z_N o)\psi(g_n^{-1}\cdots g_{n-N+1}^{-1}o)\bigr]=\EE[\varphi(Z_N o)]\,\EE[\psi(Z_N o)].
+\]
+Combining this with the two $L^1$ estimates and letting $n\to\infty$, then $N\to\infty$ (and $\varepsilon\to 0^+$), yields $\EE[\varphi(Z_n o)\psi(Z_n^{-1}o)]\to\int\varphi\,d\nu\int\psi\,d\nu$ for all $\varphi,\psi\in C(\overline{V})$. By the Stone--Weierstrass theorem on compact $\overline{V}\times\overline{V}$, finite linear combinations of product functions $\varphi\otimes\psi$ are uniformly dense in $C(\overline{V}\times\overline{V})$, so $\operatorname{Law}(Z_n o,Z_n^{-1}o)\Rightarrow\nu\otimes\nu$.
+
+For any $(\xi,\zeta)\in S\times S=\supp(\nu\otimes\nu)$, let $\{U_k\times U_k'\}_{k\ge 1}$ be a countable shrinking basis of open product visual neighborhoods of $(\xi,\zeta)$ in $\overline{V}\times\overline{V}$. For each $k\ge 1$, the Portmanteau theorem yields $\liminf_{n\to\infty}\PP(Z_n o\in U_k,\ Z_n^{-1}o\in U_k')\ge(\nu\otimes\nu)(U_k\times U_k')>0$, while $\PP(d(o,Z_n o)>k)\to 1$ because $d(o,Z_n o)/n\to\ell_\mu>0$ almost surely. Intersecting these two events for sufficiently large $n$ gives $\PP(Z_n o\in U_k,\ Z_n^{-1}o\in U_k',\ d(o,Z_n o)>k)>0$, so we may pick $h_k\in H$ with $h_k o\in U_k$, $h_k^{-1}o\in U_k'$, and $d(o,h_k o)>k$. Then $h_k o\to\xi$ and $h_k^{-1}o\to\zeta$ visually with $d(o,h_k o)\to\infty$, proving that $(\xi,\zeta)$ is $H$-dual.
+
+Now suppose a geodesic line $\ell\subset V$ joins $\xi,\zeta\in S$, and write $P_V(\ell)=\RR\times Y_\ell\subset V$. If $\bd Y_\ell=\emptyset$, then by properness $Y_\ell$ is bounded, so $\ell$ bounds no flat half-plane in $V$ (i.e., $\ell$ is rank-one in $V$). Since $(\xi,\zeta)$ is $H$-dual, Ballmann's closing lemma \cite[Lemma~2.2]{WTA26} applied to $H\curvearrowright V$ produces a rank-one isometry of $V$ in $H$. Because $H$ has no finite orbit in $\bd V\subset\bd X$, \cite[Lemma~4.2]{WTA26} yields $\Ftwo\le H$, a contradiction. Therefore $\bd Y_\ell\neq\emptyset$.
+\end{proof}
+
+\begin{proposition}[Uniform positive slopes and properness of the $\nu$-averaged Busemann potential]\label{prop:potential_proper}
+Define $F_\nu:V\to\RR$ by $F_\nu(x):=\int_S b_{w,o}(x)\,d\nu(w)$. Then:
+\begin{enumerate}
+\item[\textup{(1)}] $F_\nu$ is convex, $1$-Lipschitz, and satisfies $(\mathcal{P}_\mu F_\nu)(x):=\sum_{g\in H}\mu(g)F_\nu(gx)=F_\nu(x)+\ell_\mu$ for all $x\in V$.
+\item[\textup{(2)}] The asymptotic slope $s_\nu(\eta):=\lim_{t\to\infty} F_\nu(r_{o,\eta}(t))/t=\int_S(-\cos\ang(w,\eta))\,d\nu(w)$ satisfies
+\[
+\delta:=\min_{\eta\in\bd V}s_\nu(\eta)>0.
+\]
+\item[\textup{(3)}] There exists $R<\infty$ such that $F_\nu(x)\ge\frac{\delta}{2}d(o,x)$ whenever $x\in V$ and $d(o,x)\ge R$. In particular, $F_\nu$ is proper on $V$ and attains its minimum on a nonempty compact convex subset of $V$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, convexity, the $1$-Lipschitz bound, and $(\mathcal{P}_\mu F_\nu)(x)=F_\nu(x)+\kappa_\mu(\nu)$ follow verbatim as in \eqref{eq:F_lambda_drift}. To evaluate $\kappa_\mu(\nu)$, note that if $x_n\to\eta\in\bd V$ visually with $d(o,x_n)\to\infty$ and $\ang(w,\eta)=\pi$, then for every fixed $t>0$ and all large $n$ convexity along $[o,x_n]$ gives $b_{w,o}(x_n)/d(o,x_n)\ge b_{w,o}((x_n)(t))/t$, so letting $n\to\infty$ yields $\liminf_{n\to\infty} b_{w,o}(x_n)/d(o,x_n)\ge b_{w,o}(r_{o,\eta}(t))/t$, and then letting $t\to\infty$ gives $\liminf_{n\to\infty} b_{w,o}(x_n)/d(o,x_n)\ge -\cos\pi=1$; combined with the $1$-Lipschitz upper bound $b_{w,o}(x_n)/d(o,x_n)\le 1$, this gives $b_{w,o}(x_n)/d(o,x_n)\to 1$. Let $Z_n=g_1\cdots g_n$ be the right random walk and $W_n=g_n\cdots g_1$ the left random walk with i.i.d.\ increments $g_i\sim\mu$; both have the same distribution $\mu^{*n}$ for every $n\ge 1$, so $\EE[F_\nu(Z_n o)]=\EE[F_\nu(W_n o)]=n\kappa_\mu(\nu)$. Because the right walk $(Z_n o)$ converges visually almost surely to a limit $\eta_\infty\sim\nu$ with $d(o,Z_n o)/n\to\ell_\mu$, almost-everywhere antipodality $(\nu\times\nu)(\{\ang=\pi\})=1$, Fubini's theorem, and bounded convergence yield $F_\nu(Z_n o)/d(o,Z_n o)\to 1$ and hence $F_\nu(Z_n o)/n\to\ell_\mu$ almost surely. Because $\supp\mu$ is finite, $|F_\nu(Z_n o)|/n$ is uniformly bounded, so dominated convergence gives $\kappa_\mu(\nu)=\lim_{n\to\infty}\frac{1}{n}\EE[F_\nu(Z_n o)]=\ell_\mu$.
+
+For~\textup{(2)}, fix any $\eta\in\bd V$. We first show $\ang(w,\eta)\ge\pi/2$ for $\nu$-a.e.\ $w\in S$: if $\nu(\{w\in S:\ang(w,\eta)<\pi/2\})>0$, then some closed cap $B=\{w\in S:\ang(w,\eta)\le r\}$ with $r<\pi/2$ would satisfy $\nu(B)>0$, and every pair in $B\times B$ would have angular distance at most $2r<\pi$, contradicting $(\nu\times\nu)(\{\ang=\pi\})=1$. Hence $-\cos\ang(w,\eta)\ge 0$ for $\nu$-a.e.\ $w\in S$, giving $s_\nu(\eta)\ge 0$. If $s_\nu(\eta)=0$, then $\ang(w,\eta)=\pi/2$ for $\nu$-a.e.\ $w\in S$; since $\{w\in S:\ang(w,\eta)\le\pi/2\}$ is visually closed and of full $\nu$-measure, it contains $S=\supp\nu$, forcing $\eta\in K_0$, which contradicts \cref{thm:rank3_main}\textup{(2)} ($K_0=\emptyset$). Thus $s_\nu(\eta)>0$ for every $\eta\in\bd V$. Because $(w,\eta)\mapsto-\cos\ang(w,\eta)$ is bounded below by $-1$ and visually lower semicontinuous in $\eta$ for each fixed $w$, Fatou's lemma implies that $s_\nu$ is visually lower semicontinuous on compact $\bd V$. Hence $s_\nu$ attains its strictly positive minimum $\delta:=\min_{\eta\in\bd V} s_\nu(\eta)>0$.
+
+For~\textup{(3)}, if no such $R<\infty$ existed, we could pick $x_n\in V$ with $r_n:=d(o,x_n)\to\infty$ and $F_\nu(x_n)<\frac{\delta}{2}r_n$. Passing to a subsequence, $x_n\to\eta\in\bd V$ visually, so the segments $[o,x_n]$ converge locally uniformly to $r_{o,\eta}$. For any fixed $t>0$ and all $r_n>t$, convexity of $F_\nu$ and $F_\nu(o)=0$ give $F_\nu((x_n)(t))/t\le F_\nu(x_n)/r_n<\delta/2$; letting $n\to\infty$ gives $F_\nu(r_{o,\eta}(t))/t\le\delta/2$, and letting $t\to\infty$ contradicts $s_\nu(\eta)\ge\delta$. Thus $F_\nu(x)\ge\frac{\delta}{2}d(o,x)$ for $d(o,x)\ge R$, making $F_\nu$ proper on $V$, so its minimum is attained on a nonempty compact convex set.
+\end{proof}
+
+\begin{proposition}[Exact sublevel boundary and canonical midpoint for non-joined antipodal pairs]\label{prop:busemann_sum_boundary}
+Let $(\xi,\zeta)\in S\times S$ satisfy $\ang(\xi,\zeta)=\pi$, and set $f_{\xi,\zeta}(x):=b_{\xi,o}(x)+b_{\zeta,o}(x)$ on $V$.
+\begin{enumerate}
+\item[\textup{(1)}] For every $t\in\RR$ such that the sublevel $C_t:=\{x\in V:f_{\xi,\zeta}(x)\le t\}$ is nonempty,
+\[
+\bd_\infty C_t=Z(\xi,\zeta):=\bigl\{\eta\in\bd V:\ang(\eta,\xi)+\ang(\eta,\zeta)=\pi\bigr\}.
+\]
+In particular, $Z(\xi,\zeta)$ is independent of $t$ and $o$, symmetric in $(\xi,\zeta)$, and $H$-equivariant: $Z(h\xi,h\zeta)=h Z(\xi,\zeta)$.
+\item[\textup{(2)}] If no geodesic line in $V$ joins $\xi$ and $\zeta$, then $f_{\xi,\zeta}$ does not attain its infimum on $V$, and \cref{lem:decreasing_sublevel_center} produces a unique canonical $H$-equivariant center $c(\xi,\zeta)\in Z^*(\xi,\zeta)\subset\bd V$ satisfying
+\[
+\ang\bigl(c(\xi,\zeta),\xi\bigr)=\ang\bigl(c(\xi,\zeta),\zeta\bigr)=\frac{\pi}{2}.
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, along any ray in $V$ toward $\eta\in\bd V$, the asymptotic slope of $f_{\xi,\zeta}$ is $-\cos\ang(\eta,\xi)-\cos\ang(\eta,\zeta)$. By the angular triangle inequality, $\ang(\eta,\xi)+\ang(\eta,\zeta)\ge\ang(\xi,\zeta)=\pi$, so $\cos\ang(\eta,\xi)+\cos\ang(\eta,\zeta)\le 0$ with equality if and only if $\ang(\eta,\xi)+\ang(\eta,\zeta)=\pi$. Thus every ray has nonnegative $f_{\xi,\zeta}$-slope, and slope $0$ holds precisely when $\eta\in Z(\xi,\zeta)$. If $\eta\in\bd_\infty C_t$, a ray in $C_t$ toward $\eta$ has slope $\le 0$, hence $\eta\in Z(\xi,\zeta)$; conversely, if $\eta\in Z(\xi,\zeta)$ and $x\in C_t$, convexity and asymptotic slope $0$ force $f_{\xi,\zeta}(r_{x,\eta}(s))\le f_{\xi,\zeta}(x)\le t$ for all $s\ge 0$, so $\eta\in\bd_\infty C_t$. Equivariance and symmetry are immediate from the formula for $Z(\xi,\zeta)$.
+
+For~\textup{(2)}, suppose $f_{\xi,\zeta}$ attained its minimum on $V$ at some $x_0\in V$, and let $r_1:=r_{x_0,\xi}$ and $r_2:=r_{x_0,\zeta}$ be the unit-speed rays in $V$ from $x_0$ to $\xi$ and $\zeta$. For any $s>0$, let $m_s\in V$ be the midpoint of $[r_1(s),r_2(s)]$ and put $d_s:=d(r_1(s),r_2(s))\le 2s$. Since $b_{\xi,x_0}$ and $b_{\zeta,x_0}$ are $1$-Lipschitz with $b_{\xi,x_0}(r_1(s))=-s$ and $b_{\zeta,x_0}(r_2(s))=-s$, we have
+\[
+f_{\xi,\zeta}(m_s)-f_{\xi,\zeta}(x_0)=b_{\xi,x_0}(m_s)+b_{\zeta,x_0}(m_s)\le\bigl(-s+\tfrac{1}{2}d_s\bigr)+\bigl(-s+\tfrac{1}{2}d_s\bigr)=d_s-2s.
+\]
+Minimality at $x_0$ forces $d_s=2s$ for every $s>0$, so $r_1\cup r_2$ is a geodesic line in $V$ joining $\xi$ and $\zeta$, contradicting the hypothesis. Hence $f_{\xi,\zeta}$ does not attain its infimum on $V$. Choosing $t_n\downarrow\inf_V f_{\xi,\zeta}\in[-\infty,0]$ (e.g., $t_n=-n$ if unbounded below, or $t_n=\inf_V f_{\xi,\zeta}+1/n$ if bounded below), the sets $C_{t_n}$ are nonempty, closed, convex, decreasing with empty intersection, and share ideal boundary $Z(\xi,\zeta)$ by~\textup{(1)}. Applying \cref{lem:decreasing_sublevel_center} yields the unique canonical center $c(\xi,\zeta):=c(Z^*(\xi,\zeta))\in Z^*(\xi,\zeta)\subset\bd V$, which is $H$-equivariant because $Z(h\xi,h\zeta)=h Z(\xi,\zeta)$. Since $\xi,\zeta\in Z(\xi,\zeta)$, the definition of $Z^*(\xi,\zeta)$ gives $\ang(c(\xi,\zeta),\xi)\le\pi/2$ and $\ang(c(\xi,\zeta),\zeta)\le\pi/2$, while $\ang(\xi,\zeta)=\pi$ forces equality $\ang(c(\xi,\zeta),\xi)=\ang(c(\xi,\zeta),\zeta)=\pi/2$.
+\end{proof}
+
+\begin{example}[Both lower-boundedness regimes occur for non-joined antipodal pairs]\label{ex:warped_surfaces}
+On $\RR^2$ with coordinates $(t,u)$, let $ds^2=dt^2+A(t)^2\,du^2$, where $A:\RR\to(1,\infty)$ is smooth, strictly decreasing ($A'<0$), convex ($A''\ge 0$), and $\lim_{t\to+\infty}A(t)=1$. Since the Gaussian curvature is $K=-A''/A\le 0$ and $ds^2\ge dt^2+du^2$, $(\RR^2,ds^2)$ is a proper $\mathrm{CAT}(0)$ surface. Putting $q(t):=\sqrt{1-A(t)^{-2}}\in(0,1)$, $Q(t):=\int_0^t q(s)\,ds$, and $b_\pm(t,u):=\pm u-Q(t)$, the Riemannian gradients $\nabla b_\pm=(-q(t),\pm A(t)^{-2})$ have unit norm $|\nabla b_\pm|\equiv 1$ (making $b_\pm$ $1$-Lipschitz). The integral curves of $-\nabla b_\pm$ satisfy $t'=q(t)$ and $A(t)^2 u'=\mp 1$, hence $q'(t)=A'(t)/(A(t)^3 q(t))$ and $t''=q'(t)q(t)=A(t)A'(t)(u')^2$; thus every integral curve of $-\nabla b_\pm$ is a unit-speed geodesic ray with $t(s)\to+\infty$ as $s\to+\infty$. Because $t'=q(t)\in(0,1)$ is autonomous and complete on $\RR$, the integral curve $\gamma_o(s)=(t(s),u(s))$ from $o=(0,0)$ and the integral curve $\gamma_x(s)=(t(s+s_0),u(s+s_0)+c)$ from any $x=(t(s_0),u(s_0)+c)$ satisfy $b_\pm(x)=-s_0\pm c$. As $s\to+\infty$, we have $q(t(s))\to 0$ and $A(t(s))^{-2}\to 1$, so comparing $\gamma_x(s)$ with $\gamma_o(s+s_0\mp c)$ yields
+\[
+\bigl|t(s+s_0)-t(s+s_0\mp c)\bigr|\to 0,\qquad
+\bigl|(u(s+s_0)+c)-u(s+s_0\mp c)\bigr|=\biggl|\int_{s+s_0\mp c}^{s+s_0}q(t(\sigma))^2\,d\sigma\biggr|\to 0,
+\]
+and hence $d(\gamma_x(s),\gamma_o(s+s_0\mp c))\to 0$. Therefore all integral curves of $-\nabla b_\pm$ are pairwise asymptotic, defining two ideal points $\xi_\pm$, and
+\[
+b_\pm(x)\le b_{\xi_\pm,o}(x)\le\lim_{s\to\infty}\bigl(d(x,\gamma_x(s))+d(\gamma_x(s),\gamma_o(s+s_0\mp c))-(s+s_0\mp c)\bigr)=-s_0\pm c=b_\pm(x),
+\]
+so $b_\pm$ are the exact normalized Busemann functions $b_{\xi_\pm,o}$. Their sum $b_++b_-=-2Q(t)$ is strictly decreasing in $t$ and has no minimum, hence $\xi_+$ and $\xi_-$ are not joined by any geodesic line (if a line $\ell$ joined $\xi_\pm$, the triangle inequality would force $b_++b_-$ to attain its global minimum on $\ell$):
+\begin{itemize}
+\item For $A(t)=1+e^{-t}$, $Q(+\infty)<\infty$, so $b_++b_-$ is bounded below without attaining its infimum.
+\item For $A(t)=1+\sqrt{1+t^2}-t$, $q(t)\asymp t^{-1/2}$ as $t\to+\infty$ so $Q(+\infty)=+\infty$, and $b_++b_-$ is unbounded below.
+\end{itemize}
+Moreover, restricting either metric to the closed convex proper $\mathrm{CAT}(0)$ half-space $Y=\{t\ge 0\}$ (convex because every geodesic obeys $t''=A(t)A'(t)(u')^2\le 0$) shows that $\tits Y$ is isometric to an interval of length $\pi$ (in particular $\dim_{\mathrm{geom}}(\tits Y)=1$, $\operatorname{diam}_T(\tits Y)=\pi$, and $\ang(\xi_+,\xi_-)=\pi$ in both $Y$ and $\RR^2$): every unit-speed geodesic ray $\gamma(s)=(t(s),u(s))$ in $Y$ from $(0,0)$ has concave $t\ge 0$ and conserved horizontal momentum $c=A(t)^2 u'$, hence $t'\ge 0$ and $t(s)\to+\infty$ (a finite limit $t(s)\uparrow M$ would force $t'\to 0$, hence $A(t)|u'|\to 1$ and $t''\to A'(M)/A(M)<0$, contradicting $t'\ge 0$), so $0\le(t')^2=1-c^2/A(t)^2\to 1-c^2$ forces $c\in[-1,1]$. Writing $c=\sin\phi$ ($\phi\in[-\pi/2,\pi/2]$) gives $(t(s),u(s))/s\to(\cos\phi,\sin\phi)$ with $t(s)\to+\infty$; since the Euclidean metric $d_{\mathrm{Euc}}$ on $Y$ obeys $d_{\mathrm{Euc}}\le d_Y\le A(T)\,d_{\mathrm{Euc}}$ on $\{t\ge T\}$ with $A(T)\to 1$, the law-of-cosines formula \cite[Proposition~II.9.8(4)]{BH99} yields
+\[
+2\sin\Bigl(\tfrac{1}{2}\ang(\xi_{\sin\phi_1},\xi_{\sin\phi_2})\Bigr)=\lim_{s\to\infty}\frac{1}{s}d_Y\bigl(\gamma_{\sin\phi_1}(s),\gamma_{\sin\phi_2}(s)\bigr)=2\sin\Bigl(\tfrac{1}{2}|\phi_1-\phi_2|\Bigr),
+\]
+so $\phi\mapsto\xi_{\sin\phi}$ is an isometry $[-\pi/2,\pi/2]\xrightarrow{\sim}\tits Y$ sending $\mp\pi/2$ to $\xi_\pm$. Yet $Y$ contains no geodesic line (a nonnegative concave function $t(s)$ on $\RR$ is constant, forcing $u'=0$). This illustrates why $\operatorname{diam}_T(\tits Y_\ell)=\pi$ does not automatically force a $2$-flat in $P_V(\ell)=\RR\times Y_\ell$.
+\end{example}
+
+\subsection{Broken-development circle envelopes in finite-shape \texorpdfstring{$2$}{2}-dimensional polyhedral components}
+
+Finally, retaining the standing setup of the preceding subsection ($H,\mu,\nu,S=\supp\nu\subset C$, and $M\subset S$ minimal with constancy angle $\theta_M$), we refine the finite-shape $2$-dimensional spherical polyhedral obstruction \cite[Theorem~5.6]{MCF26}. Suppose $C$ is isometric to a $2$-dimensional $\mathrm{CAT}(1)$ spherical polyhedral complex built from finitely many convex spherical polygon shapes $\mathcal{S}=\{\Sigma_1,\dots,\Sigma_r\}$ and finitely many $1$-cell edge lengths (not assumed pure; arbitrary uncountable branching allowed). Let $\Sigma_{\mathrm{mod}}$ be the finite disjoint union of the quotient open strata (vertices, open edges modulo reflection, and open model polygons $\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$, where $\Sigma_j^\circ:=\operatorname{int}(\Sigma_j)$ and $\pi_j:\Sigma_j^\circ\to\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$ is the finite-group quotient map), and let $\tau:C\to\Sigma_{\mathrm{mod}}$ assign to each point $q\in C$ its local coordinate in the minimal carrier cell of $q$. A \emph{full chartwise spherical circle} in $\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$ is the saturated image $\pi_j(C_{a,r}\cap\Sigma_j^\circ)$ of a spherical circle $C_{a,r}=\{v\in S^2:\langle a,v\rangle=\cos r\}$ ($a\in S^2$, $r\in(0,\pi)$) meeting $\Sigma_j^\circ$ in a nonempty $1$-dimensional locus (without truncating to gallery-feasible sub-arcs).
+
+\begin{proposition}[Broken-development circle envelope for \cite{MCF26}, Theorem~5.6]\label{prop:polyhedral_envelope}
+In the setting of \cite[Theorem~5.6]{MCF26} (so $\theta_M\in[\arccos(-1/3),\pi)$ and every vertex-free geodesic of length $<\pi$ has uniformly bounded gallery length $\le C_0(\mathcal{S})$ cells and every geodesic of length $<\pi$ visits at most $M_0(\mathcal{S})$ vertices):
+\begin{enumerate}
+\item[\textup{(1)}] \textup{(Fixed-source saturated envelope.)} For every fixed $x\in C$, there exists a finite saturated chartwise envelope $E_{\theta_M}(x)\subset\Sigma_{\mathrm{mod}}$---consisting of the vertex stratum, on each open edge stratum either a finite set or the whole open edge stratum, and on each open model polygon stratum $\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$ a finite union of full chartwise spherical circles and finite sets---such that $\dT(x,q)=\theta_M$ implies $\tau(q)\in E_{\theta_M}(x)$.
+\item[\textup{(2)}] \textup{(Full-measure support envelope.)} For every $q\in M$, the full-$\nu$-measure subset $S_q:=\{x\in S:\dT(x,q)=\theta_M\}$ satisfies $\tau(S_q)\subset E_{\theta_M}(q)$, trapping a full-$\nu$-measure subset of $S$ inside a finite saturated union of full chartwise spherical circles, open edge strata, and finite sets.
+\item[\textup{(3)}] \textup{(Finite-witness criterion.)} If the family of saturated envelopes $\{E_{\theta_M}(q):q\in M\}$ shares no common full chartwise spherical circle or whole open edge stratum, then finitely many points $q_1,\dots,q_N\in M$ satisfy $|\bigcap_{i=1}^N E_{\theta_M}(q_i)|<\infty$, yielding a full-$\nu$-measure subset $S'\subset S$ on which $\tau(S')$ and the angular distance spectrum $\{\ang(x,z):x,z\in S'\}$ are finite.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For~\textup{(1)}, fix $x\in C$ and let $q\in C$ satisfy $\dT(x,q)=\theta_M<\pi$, joined by the unique minimizing geodesic $\gamma=[x,q]$. If $q\in C^{(0)}$, then $\tau(q)$ lies in the finite vertex stratum. Assume $q\notin C^{(0)}$.
+\begin{itemize}
+\item \emph{Case A ($\gamma$ has no internal vertex):} By \cite[Proof of Theorem~5.6(4)]{MCF26}, $\gamma$ either lies inside a single $1$-cell (giving finitely many model positions at distance $\theta_M$ from $\tau(x)$) or develops straight onto $S^2$ along a $2$-cell gallery of at most $C_0(\mathcal{S})$ cells from the finite shape library $\mathcal{S}$. There are only finitely many combinatorial model development types (recording model shapes, crossed edges, orientations, and endpoint strata), so in each closed model polygon chart $\Sigma_j$ the developed image $v$ of $q$ lies on one of finitely many spherical circles $C_{a_\alpha,\theta_M}=\{v\in S^2:\langle a_\alpha,v\rangle=\cos\theta_M\}$ (where $a_\alpha\in S^2$ is the developed image of $x$).
+\item \emph{Case B ($\gamma$ passes through at least one internal vertex):} Let $w\in C^{(0)}$ be the \emph{last} internal vertex along $\gamma$. Then $\dT(x,q)=\dT(x,w)+\dT(w,q)$ with $a:=\dT(x,w)<\theta_M<\pi$. By \cite[Theorem~5.6(4)]{MCF26}, the set $\{\dT(x,v):v\in C^{(0)},\ \dT(x,v)<\pi\}$ is finite, so $a$ takes only finitely many values. The terminal segment $[w,q]$ is vertex-free: either it lies inside a single $1$-cell incident to $w$ (contributing finitely many model positions at distance $\theta_M-a$ from an endpoint on the open edge strata), or it develops straight onto $S^2$ along one of finitely many combinatorial $2$-cell model galleries of length $\le C_0(\mathcal{S})$ starting from a model vertex, forcing the developed image $v$ of $q$ onto one of finitely many spherical circles $C_{p_\beta,\theta_M-a}=\{v\in S^2:\langle p_\beta,v\rangle=\cos(\theta_M-a)\}$ centered at developed model vertices $p_\beta\in S^2$.
+\end{itemize}
+Define $E_{\theta_M}(x)\subset\Sigma_{\mathrm{mod}}$ to be the saturated union of the vertex stratum, the finitely many $1$-cell positions from Cases~A and~B, the restrictions of the above finitely many circle equations to each open edge stratum (each giving either at most $2$ points or the whole open edge stratum when $\theta_M-a=\pi/2$ and $p_\beta$ is a pole of that edge's great circle), and for each open model polygon stratum $\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$ the full chartwise spherical circles $\pi_j(C_*\cap\Sigma_j^\circ)$ of those finitely many circles $C_*$ meeting $\Sigma_j^\circ$ (note that since every radius $r=\theta_M$ or $\theta_M-a$ lies in $(0,\pi)$, any circle $C_*$ meeting the open set $\Sigma_j^\circ\subset S^2$ intersects it in a nonempty $1$-dimensional locus). This proves~\textup{(1)}, and~\textup{(2)} follows immediately from~\textup{(1)} applied at $x=q\in M$ together with $\nu(S_q)=1$ \cite[Lemma~3.4(1)]{STA26}.
+
+For~\textup{(3)}, observe first that two distinct full chartwise spherical circles $L_1=\pi_j(C_1\cap\Sigma_j^\circ)$ and $L_2=\pi_j(C_2\cap\Sigma_j^\circ)$ in $\Sigma_j^\circ/\operatorname{Aut}(\Sigma_j)$ have finite intersection: for every $\alpha\in\operatorname{Aut}(\Sigma_j)$ we have $C_1\neq\alpha(C_2)$ (otherwise $L_1=\pi_j(\alpha(C_2)\cap\Sigma_j^\circ)=\pi_j(C_2\cap\Sigma_j^\circ)=L_2$), so $|C_1\cap\alpha(C_2)|\le 2$ in $S^2$ and therefore
+\[
+|L_1\cap L_2|=\Bigl|\pi_j\Bigl(C_1\cap\Bigl(\bigcup_{\alpha\in\operatorname{Aut}(\Sigma_j)}\alpha(C_2)\Bigr)\cap\Sigma_j^\circ\Bigr)\Bigr|\le 2\,|\operatorname{Aut}(\Sigma_j)|<\infty.
+\]
+Now start with $q_1\in M$. The saturated envelope $E_{\theta_M}(q_1)$ has finitely many $1$-dimensional components $L_1,\dots,L_k$ (each a full chartwise spherical circle or a whole open edge stratum). By hypothesis, for each $L_j$ there exists $q_{j+1}\in M$ such that $L_j\not\subset E_{\theta_M}(q_{j+1})$. If $L_j$ is an open edge stratum then $E_{\theta_M}(q_{j+1})$ meets $L_j$ in a finite set; if $L_j$ is a full chartwise spherical circle in $\Sigma_r^\circ/\operatorname{Aut}(\Sigma_r)$ then none of the finitely many full chartwise spherical circles of $E_{\theta_M}(q_{j+1})$ coincides with $L_j$, so $|L_j\cap E_{\theta_M}(q_{j+1})|<\infty$ by the finite-intersection bound above. Taking $q_1,\dots,q_N\in M$ covering all $L_1,\dots,L_k$ makes $F:=\bigcap_{i=1}^N E_{\theta_M}(q_i)$ finite. By \cite[Lemma~3.4(1)]{STA26}, for each $i\in\{1,\dots,N\}$ the set $S_i:=\{x\in S:\dT(x,q_i)=\theta_M\}$ has $\nu(S_i)=1$, so $S':=\bigcap_{i=1}^N S_i$ has $\nu(S')=1$ and $\tau(S')\subset F$. Finally, for any $x,z\in S'$ with $\ang(x,z)<\pi$, decomposing the unique geodesic $[x,z]$ at its $\le M_0(\mathcal{S})$ internal vertices into vertex-free segments of gallery length $\le C_0(\mathcal{S})$ expresses $\dT(x,z)$ via one of finitely many broken-development templates evaluated on the finite set $F\times F$; hence $\{\ang(x,z):x,z\in S'\}$ is finite.
+\end{proof}
+
+Together, \cref{prop:duality_no_rankone,prop:potential_proper,prop:busemann_sum_boundary} and \cref{prop:polyhedral_envelope}\textup{(1)--(2)} establish \cref{thm:rank3_main}\textup{(3)(a)--(d)}.
+
+\begin{example}[Finite shape implies neither visual continuity nor visual-Borel measurability of $\tau$]\label{ex:non_borel_polyhedral}
+Let $T$ be a locally finite regular tree of degree at least $3$ and set $X=T\times\RR^2$ (a proper cocompact $\mathrm{CAT}(0)$ space of flat rank $3$ with $\tits X=(\tits T)*S^1$). Subdividing the equator $S^1$ into four arcs of length $\pi/2$ and coning to each $\xi\in\tits T$ gives a finite-shape $2$-dimensional spherical triangulation of $\tits X$. Fix one of the four triangle types and an interior point $p$ in it, and denote by $p_\xi$ the corresponding point in the hemisphere $\{\xi\}*S^1$; the map $\xi\mapsto p_\xi$ is visually continuous. For any subset $A\subset\bd T$, subdivide the selected triangle in $\{\xi\}*S^1$ into three triangles by adding the interior vertex $p_\xi$ whenever $\xi\in A$, and leave it unsubdivided whenever $\xi\notin A$. This does not alter the metric, preserves the $\mathrm{CAT}(1)$ property, and uses only finitely many spherical triangle shapes. Yet:
+\begin{itemize}
+\item Choosing $\xi_n\in A$ converging visually to $\xi\notin A$ gives $p_{\xi_n}\to p_\xi$ visually, with every $p_{\xi_n}$ a vertex and $p_\xi$ an interior $2$-cell point; thus $\tau$ is not visually continuous and finite coordinate fibers need not be visually closed.
+\item Choosing $A\subset\bd T$ to be non-Borel (possible since $\bd T$, equipped with the visual topology, is an uncountable Cantor set, whereas its Tits topology is discrete), we have $A=\{\xi\in\bd T:\tau(p_\xi)\text{ lies in the vertex stratum of }\Sigma_{\mathrm{mod}}\}$; since $\xi\mapsto p_\xi$ is visually continuous, $\tau$ is not even visual-Borel measurable.
+\end{itemize}
+Consequently, unlike the canonical type map on a metric spherical building \cite[Lemma~3.3]{MCF26}, visual continuity or visual-Borel measurability of $\tau$ cannot be inferred from finite shape alone.
+\end{example}
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\begin{thebibliography}{STA26b}
+
+\bibitem[AB98]{AB98} S. Adams and W. Ballmann, \emph{Amenable isometry groups of Hadamard spaces}, Math. Ann. \textbf{312} (1998), 183--195.
+
+\bibitem[Bal95]{Bal95} W. Ballmann, \emph{Lectures on spaces of nonpositive curvature}, DMV Seminar 25, Birkh\"auser, Basel, 1995.
+
+\bibitem[BH99]{BH99} M. R. Bridson and A. Haefliger, \emph{Metric spaces of non-positive curvature}, Grundlehren der mathematischen Wissenschaften 319, Springer, Berlin, 1999.
+
+\bibitem[Cap09]{Cap09} P.-E. Caprace, \emph{Amenable groups and Hadamard spaces with a totally disconnected isometry group}, Comment. Math. Helv. \textbf{84} (2009), 437--455.
+
+\bibitem[CLS26a]{CLS26a} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity for Hadamard spaces}, preprint, arXiv:2612.31289v1, 2026.
+
+\bibitem[CLS26b]{CLS26b} N. Cavallucci, A. Lytchak and S. Stadler, \emph{Rank rigidity at infinity}, preprint, arXiv:2612.35211v1, 2026.
+
+\bibitem[HW41]{HW41} W. Hurewicz and H. Wallman, \emph{Dimension Theory}, Princeton Mathematical Series 4, Princeton University Press, Princeton, NJ, 1941.
+
+\bibitem[Ize23]{Ize23} H. Izeki, \emph{Isometric group actions with vanishing rate of escape on $\mathrm{CAT}(0)$ spaces}, Geom. Funct. Anal. \textbf{33} (2023), 170--244.
+
+\bibitem[KL20]{KL20} B. Kleiner and U. Lang, \emph{Higher rank hyperbolicity}, Invent. Math. \textbf{221} (2020), 597--664.
+
+\bibitem[Kle99]{Kle99} B. Kleiner, \emph{The local structure of length spaces with curvature bounded above}, Math. Z. \textbf{231} (1999), 409--456.
+
+\bibitem[Lin18]{Lin18} G. Link, \emph{Hopf--Tsuji--Sullivan dichotomy for quotients of Hadamard spaces with a rank one isometry}, Discrete Contin. Dyn. Syst. \textbf{38} (2018), 5577--5613.
+
+\bibitem[MCF26]{MCF26} D. Goel, \emph{A metric-current-free strong Tits alternative in arbitrary flat rank, smooth nonpositively curved $4$-manifolds, and structural obstructions in flat rank three}, version~2 (repaired edition; numbering \textup{2.4, 2.6, 2.7, Definition~2.8, Theorem~2.9} corresponds to \textup{2.3, 2.5, 2.6, Definition~2.7, Theorem~2.8} in version~1), Zenodo concept doi:10.5281/zenodo.25552526 (v1 doi:10.5281/zenodo.25552527), mathpreprints.org/BRQGQ.SMPJC, 2026.
+
+\bibitem[Neu54]{Neu54} B. H. Neumann, \emph{Groups covered by permutable subsets}, J. London Math. Soc. \textbf{29} (1954), 236--248.
+
+\bibitem[PS09]{PS09} P. Papasoglu and E. Swenson, \emph{Boundaries and JSJ decompositions of CAT(0)-groups}, Geom. Funct. Anal. \textbf{19} (2009), 558--590.
+
+\bibitem[STA26]{STA26} D. Goel, \emph{Subgroups of CAT(0) groups and the Tits alternative}, Zenodo, doi:10.5281/zenodo.25542041, mathpreprints.org/JMRKW.NVWBM, 2026.
+
+\bibitem[STA26b]{STA26b} D. Goel, \emph{The strong Tits alternative for real-analytic $4$-manifolds of nonpositive curvature and higher-rank $\mathrm{CAT}(0)$ groups}, Zenodo, doi:10.5281/zenodo.25545946, mathpreprints.org/TBRBP.SXVCL, 2026.
+
+\bibitem[Tit72]{Tit72} J. Tits, \emph{Free subgroups in linear groups}, J. Algebra \textbf{20} (1972), 250--270.
+
+\bibitem[WTA26]{WTA26} D. Goel, \emph{The weak Tits alternative for CAT(0) groups}, Zenodo, doi:10.5281/zenodo.25537970, mathpreprints.org/TNMLC.MDGSW, 2026.
+
+\end{thebibliography}
+\end{document}
