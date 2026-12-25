@@ -1,0 +1,9 @@
+Copyright (C) Dave Goel 2026--now.
+
+This repository contains files of other authors, all licensed under the Apache License 2.0 (see LICENSE):
+
+1. lean/CatZeroRigidity/External/CAT0/{Angle,Basic,Cone,Geodesic,PiLpDist,Toolkit,TopUltralimit,Ultralimit}.lean
+   are adapted from the CAT(0) geometry modules of the Apache-2.0 Lean library cslib_frontier
+   (Copyright (c) 2026 Vincent Liew; Copyright (c) 2026 Anthropic, PBC; authors Vincent Liew,
+   Christian Reitwiessner, Anthropic). Only the module/import lines were adjusted for standalone
+   Mathlib v4.35.0 packaging.
