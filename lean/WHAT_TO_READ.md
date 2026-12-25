@@ -31,8 +31,9 @@ The comments above the compared theorems name all hypotheses. All other comments
 
 ## 3. External inputs
 
-Where a theorem relies on a classical or companion-paper result, that result appears explicitly as a named `Prop` or data argument of the theorem statement:
+Where a theorem relies on a classical or companion-paper result, that result appears explicitly as a named `Prop` or data argument of the theorem statement (retained as an explicit external assumption rather than reproved in Lean):
 
+- **Virtual abelianness of amenable subgroups (`AB98CapraceInput`, used in Theorems 1.1(1)–(2) and 1.3(1)):** supplied by Adams–Ballmann (`[AB98, Cor. B]`, *Math. Ann.* 312 (1998), 183–195, `doi:10.1007/s002080050218`) and Caprace (`[Cap09, Cor. 1.4]`, *Comment. Math. Helv.* 84 (2009), 437–455, `doi:10.4171/CMH/168`), matching paper item (E3). In Lean, `[CompleteCAT0Space X]`, `[ProperSpace X]`, and `Nonempty X` give a nonempty proper complete CAT(0) space; `IsGeometricAction ρ` gives a properly discontinuous cocompact isometric action (whose kernel is finite since point stabilizers are finite, so virtual abelianness of the finitely generated quotient image lifts back to `H`); and `IsAmenable H` gives a left-invariant mean on bounded real functions on `H` (not assumed finitely generated).
 - **Theorem 1.1(2)** assumes an unbounded $L$-invariant closed convex $L$-cocompact subset $Y \subseteq X$ equipped with `ProductSplittingData` in which every factor without a rank-one isometry in $L_0$ has every Tits component of diameter at least $\pi$ admissible (`hAdm`), together with `Bal95VisibilityInput` on each factor, `AB98CapraceInput`, `TitsLinearInput`, `WTA26CoreInput`, and `MCF26ProductEngineInput` (no `WTA26CLSRecognitionInput`, no `[CLS26a, CLS26b]`, no `[KL20]`).
 - **Theorem 1.1(1)** additionally uses `WTA26CLSRecognitionInput` (`[WTA26, Thm. 1.4 & Lem. 4.3]`).
 - **Theorem 1.2(1)–(2)** use `BH99TitsCAT1Input`, `MCF26JungCenterInput`, and `HurewiczWallmanInput` (plus `KleinerFlatRankInput` for the cocompact flat-rank specializations). Moving-sequence $\pi$-convergence is proved directly.

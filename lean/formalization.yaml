@@ -85,12 +85,36 @@ sources:
     North-south dynamics of a rank-one isometry (Bal95VisibilityInput).
 - title: "Amenable isometry groups of Hadamard spaces"
   authors: [Scot Adams, Werner Ballmann]
-  id: "10.1007/s002080050228"
+  id: "10.1007/s002080050218"
   type: paper
-  location: https://doi.org/10.1007/s002080050228
+  location: https://doi.org/10.1007/s002080050218
   relationship: other
   note: >-
-    Amenable subgroups of geometric CAT(0) groups are virtually abelian (AB98CapraceInput).
+    Math. Ann. 312 (1998), 183-195 (paper item (E3), [AB98]): boundary-point-or-invariant-flat
+    theorem for amenable actions on locally compact Hadamard spaces and Corollary B (amenable
+    subgroups of discrete groups acting properly discontinuously and cocompactly on a proper
+    complete CAT(0) space are virtually abelian and finitely generated, leaving a flat invariant),
+    cited together with Caprace (2009, Corollary 1.4) as the source of the explicit theorem
+    parameter AB98CapraceInput in Theorems 1.1(1)-(2) and 1.3(1).
+- title: "Amenable groups and Hadamard spaces with a totally disconnected isometry group"
+  authors: [Pierre-Emmanuel Caprace]
+  id: "10.4171/CMH/168"
+  type: paper
+  location: https://doi.org/10.4171/CMH/168
+  relationship: other
+  note: >-
+    Comment. Math. Helv. 84 (2009), 437-455, Corollary 1.4 (paper item (E3), [Cap09]): for any
+    group Gamma acting properly discontinuously and cocompactly by isometries on a proper (locally
+    compact) complete CAT(0) space X, every amenable subgroup H <= Gamma (not assumed finitely
+    generated) is virtually abelian and finitely generated. Supplies the exact implication passed
+    explicitly as the named theorem parameter AB98CapraceInput in Theorems 1.1(1)-(2) and 1.3(1)
+    (retained as an explicit external assumption rather than reproved in Lean): [CompleteCAT0Space
+    X], [ProperSpace X], and Nonempty X supply a nonempty proper complete CAT(0) space;
+    IsGeometricAction rho supplies the properly discontinuous cocompact isometric action (whose
+    kernel is finite because point stabilizers of a nonempty space are finite, so virtual
+    abelianness of the finitely generated quotient image H / (H cap ker rho) lifts back to H by
+    centralizing the finite normal kernel and passing to a finite-index subgroup); and IsAmenable
+    H supplies a left-invariant mean on bounded real functions.
 - title: "Free subgroups in linear groups"
   authors: [Jacques Tits]
   id: "10.1016/0021-8693(72)90058-0"
@@ -286,8 +310,26 @@ alignment:
       HurewiczWallmanInput, KleinerFlatRankInput, AB98CapraceInput, STA26bNoFiniteOrbitRank3Input,
       and MCF26LowRankCarrierInput.
 review:
-  status: agent-reviewed
+  status: machine-checked
   reviewers: []
-  notes: "The statements in this entry were compared with the paper. Lean's kernel and lake comparator checked the proofs."
+  notes: >-
+    Pre-submission verification consisted of mechanical checking of all seven compared declarations
+    in RegistryChallenge.lean (Theorems 1.1(1)-(2), 1.2(1)-(2) with both cocompact flat-rank
+    specializations, and 1.3(1)) using the Lean 4.35.0 kernel, nanoda, and lake comparator,
+    together with PrintAxioms.lean (standard axioms only) and non-vacuity consistency witnesses
+    (Consistency12.lean and Consistency11_13.lean).
+related_formalizations:
+- id: https://github.com/cslib-community/cslib-frontier/tree/9091c4f1d2f414985236da57719947fb2f727f19
+  relationship: builds-on
+  note: >-
+    Adapts eight Apache-2.0 CAT(0) geometry, metric product, and ultralimit foundation modules from
+    cslib_frontier (cslib-community/cslib-frontier): CslibFrontier/Foundations/Geometry/CAT0/{Angle,
+    Basic,Cone,Geodesic,Toolkit,Ultralimit}.lean, CslibFrontier/Foundations/Analysis/Normed/PiLpDist.lean,
+    and CslibFrontier/Foundations/Topology/Ultralimit.lean, packaged under
+    CatZeroRigidity/External/CAT0/{Angle,Basic,Cone,Geodesic,PiLpDist,Toolkit,TopUltralimit,Ultralimit}.lean
+    with only module and import adjustments for standalone Mathlib v4.35.0. All paper-specific
+    definitions, visual-boundary and Busemann machinery, half-line splitting, and the seven
+    compared theorems in RegistryChallenge.lean (plus Theorem 1.3(2)-(3) and Corollary 2.5 in the
+    library) are new.
 acknowledgements: >-
   Uses Mathlib v4.35.0 and CAT(0) geometry modules adapted from cslib_frontier (Apache-2.0).
