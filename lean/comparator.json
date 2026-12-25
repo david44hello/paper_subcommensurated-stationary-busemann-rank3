@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "CatZeroRigidity.theorem_1_1_part2",
+    "CatZeroRigidity.theorem_1_1_part1",
+    "CatZeroRigidity.theorem_1_2_part1",
+    "CatZeroRigidity.theorem_1_2_part2",
+    "CatZeroRigidity.theorem_1_2_part1_cocompact_flatRank",
+    "CatZeroRigidity.theorem_1_2_part2_cocompact_flatRank",
+    "CatZeroRigidity.theorem_1_3_part1"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

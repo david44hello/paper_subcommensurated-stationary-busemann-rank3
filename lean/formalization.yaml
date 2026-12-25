@@ -1,0 +1,293 @@
+version: v0.4
+project:
+  name: >-
+    Normal and commensurated subgroups of CAT(0) groups, stationary Busemann rigidity, and flat rank three
+  description: >-
+    Seven compared declarations in standalone Mathlib-only RegistryChallenge.lean covering Theorems
+    1.1(1)-(2), 1.2(1)-(2) (with both cocompact flat-rank specializations), and 1.3(1) of version 1
+    of the paper (Theorem 1.3(2)-(3) and Corollary 2.5 are proved in the library and excluded from
+    RegistryChallenge.lean). (Theorem 1.1) For a geometric action of Gamma on a proper complete CAT(0) space X, every
+    subgroup H (not assumed finitely generated) connected by a finite commensurated chain to a
+    convex-cocompact subgroup L of Gamma is virtually abelian or contains F_2; Part (2) proves the
+    mixed-factor version with no CLS26a/CLS26b or KL20 inputs for L acting cocompactly on a nonempty
+    closed geodesically convex L-invariant unbounded subset Y equipped with ProductSplittingData in
+    which every factor where S.L_0 has no rank-one isometry has every Tits component of Tits
+    diameter at least pi admissible, and
+    Part (1) proves the unrestricted arbitrary-rank version. (Theorem 1.2) For an isometric H-action
+    on a proper complete CAT(0) space X, a symmetric finitely supported generating probability
+    measure mu on H, a minimal closed convex H-invariant carrier V containing basepoint o of finite
+    geometric Tits dimension with no H-fixed ideal boundary point, and a visually compact
+    H-invariant pairwise angularly antipodal set K in the visual boundary: every nonatomic
+    mu-stationary Borel probability measure lambda on K has nonnegative averaged Busemann drift,
+    zero drift is equivalent to identical vanishing of b_{w,o} on V for every w in supp(lambda), and
+    zero drift yields an exact L^2 isometric half-line embedding V x [0, infinity) into X, a
+    moving-basepoint asymptotic cone embedding, and compact covering dimension at most D - 1 (with
+    1 <= D) whenever the ambient moving-basepoint asymptotic cone of X has compact covering
+    dimension at most D; when K is nonempty with no finite H-orbit, Part (2) proves that either H
+    contains F_2, or else automatic orthogonality, uniform orbit-relative Busemann sublinearity,
+    mu-stationary measure existence, and half-line splitting hold (with moving-sequence
+    pi-convergence proved directly), together with specializations of Parts (1) and (2) to proper complete CAT(0) spaces X with
+    cocompact full isometry group and flat rank at most D (zero drift in Part (1); F_2 <= H or
+    dimension drop in Part (2)). (Theorem 1.3) For a geometric
+    CAT(0) group Gamma acting on a proper complete CAT(0) space X of flat rank at most 3, Part (1)
+    proves the strong Tits alternative for any subgroup H preserving a nonempty visually compact
+    H-invariant pairwise angularly antipodal boundary set, and for a finitely generated nonamenable
+    F_2-free subgroup H, symmetric finitely supported generating mu, minimal carrier V containing o,
+    and STA26RandomWalkData, Parts (2)-(3) eliminate equatorial poles (K_0 = empty) with strict
+    attained global angular circumradius gap rho_S > pi/2 in C and establish full support duality on
+    supp(nu), flat half-plane bounding for geodesic lines in V with both endpoints in supp(nu),
+    1-Lipschitzness, geodesic convexity, exact Markov drift on V, asymptotic slope and uniform
+    positive minimum slope on dV, properness, compact sublevels in V, and nonempty compact convex
+    minimum locus of F_nu on V, exact H-equivariant sublevel boundaries for antipodal pairs in dV
+    and nonempty sublevel thresholds with nonattainment and unique canonical H-equivariant centers
+    when not joined by a geodesic line in V, and (for any Polyhedral2Model o C and plain function tau : C -> P.SigmaMod satisfying
+    MCF26FiniteShapePolyhedralInput o P tau, arccos(-1/3) <= theta_M < pi, and nonempty M subset
+    supp(nu) with nu-a.e. angle theta_M from M) broken-development spherical circle envelopes, a
+    finite-witness criterion for families env of finite saturated envelopes covering the tau-images
+    of the theta_M-Tits spheres in C around q in M sharing no common full edge stratum or infinite
+    full chartwise circle of radius in (0, pi), and a full-nu-measure subset S' of
+    supp(nu) with finite tau-image and finite angular distance spectrum without assuming visual
+    continuity or visual-Borel measurability of tau. All external literature and companion-paper
+    inputs appear explicitly as named hypotheses; no step of the paper is assumed.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.GR, math.MG, math.DS]
+  msc2020: [20F65, 53C23, 60G50, 20F67, 51F99]
+sources:
+- title: "Normal and commensurated subgroups of CAT(0) groups, stationary Busemann rigidity, and flat rank three"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25561545"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25561545
+  relationship: formalizes
+  note: >-
+    Preprint; concept DOI for all versions. Section and theorem numbers follow version 1
+    (doi:10.5281/zenodo.25561546). Covers Theorems 1.1, 1.2, and 1.3 (and Corollary 2.5 in the
+    library).
+- title: "Metric Spaces of Non-Positive Curvature"
+  authors: [Martin R. Bridson, Andre Haefliger]
+  id: "10.1007/978-3-662-12494-9"
+  type: book
+  location: https://doi.org/10.1007/978-3-662-12494-9
+  relationship: other
+  note: >-
+    Boundary Tits-metric CAT(1) properties (BH99TitsCAT1Input) and visibility across d_T > pi
+    (Bal95VisibilityInput).
+- title: "Lectures on Spaces of Nonpositive Curvature"
+  authors: [Werner Ballmann]
+  id: "10.1007/978-3-0348-9240-7"
+  type: book
+  location: https://doi.org/10.1007/978-3-0348-9240-7
+  relationship: other
+  note: >-
+    North-south dynamics of a rank-one isometry (Bal95VisibilityInput).
+- title: "Amenable isometry groups of Hadamard spaces"
+  authors: [Scot Adams, Werner Ballmann]
+  id: "10.1007/s002080050228"
+  type: paper
+  location: https://doi.org/10.1007/s002080050228
+  relationship: other
+  note: >-
+    Amenable subgroups of geometric CAT(0) groups are virtually abelian (AB98CapraceInput).
+- title: "Free subgroups in linear groups"
+  authors: [Jacques Tits]
+  id: "10.1016/0021-8693(72)90058-0"
+  type: paper
+  location: https://doi.org/10.1016/0021-8693(72)90058-0
+  relationship: other
+  note: >-
+    Linear Tits alternative for finitely generated subgroups of Is(R^m) (TitsLinearInput).
+- title: "The local structure of length spaces with curvature bounded above"
+  authors: [Bruce Kleiner]
+  id: "10.1007/PL00004738"
+  type: paper
+  location: https://doi.org/10.1007/PL00004738
+  relationship: other
+  note: >-
+    Geometric dimension and asymptotic flat rank bounds (KleinerFlatRankInput).
+- title: "Dimension Theory"
+  authors: [Witold Hurewicz, Henry Wallman]
+  id: "Princeton Mathematical Series, vol. 4, 1941"
+  type: book
+  relationship: other
+  note: >-
+    Covering dimension product lower bound for compact metric spaces times [0, 1]
+    (HurewiczWallmanInput).
+- title: "The weak Tits alternative for CAT(0) groups"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25537970"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25537970
+  relationship: other
+  note: >-
+    Companion paper [WTA26]: product splitting, rank-one closing, free-subgroup criterion
+    (WTA26CoreInput), and CLS-based recognition (WTA26CLSRecognitionInput, used only in unrestricted
+    Theorem 1.1(1)).
+- title: "Subgroups of CAT(0) groups and the Tits alternative"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25542041"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25542041
+  relationship: other
+  note: >-
+    Companion paper [STA26]: positive-drift random-walk convergence and constancy angle
+    (STA26RandomWalkData).
+- title: "The strong Tits alternative for real-analytic 4-manifolds of nonpositive curvature and higher-rank CAT(0) groups"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25545946"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25545946
+  relationship: other
+  note: >-
+    Companion paper [STA26b]: absence of finite boundary orbits in flat rank at most 3
+    (STA26bNoFiniteOrbitRank3Input).
+- title: "A metric-current-free strong Tits alternative in arbitrary flat rank, smooth nonpositively curved 4-manifolds, and structural obstructions in flat rank three"
+  authors: [Dave Goel]
+  id: "10.5281/zenodo.25552526"
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25552526
+  relationship: other
+  note: >-
+    Companion paper [MCF26]: Jung circumcenter (MCF26JungCenterInput), low-rank carrier Tits
+    alternative (MCF26LowRankCarrierInput), product-engine steps (MCF26ProductEngineInput),
+    equatorial poles (MCF26EquatorialPoleInput), and finite-shape polyhedral bounds
+    (MCF26FiniteShapePolyhedralInput).
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Normal and commensurated subgroups of CAT(0) groups, stationary Busemann rigidity, and flat rank three
+  abstract: >-
+    Machine-checked Lean 4 proofs of Theorems 1.1, 1.2, and 1.3 (and Corollary 2.5 in the library) of
+    version 1 of the paper: arbitrary-rank strong Tits alternative for sub-commensurated subgroups of
+    CAT(0) groups (both unrestricted and CLS-free mixed-factor), stationary Busemann rigidity with
+    exact half-line splitting and moving-cone dimension drop (with direct proof of moving-sequence
+    pi-convergence), and flat-rank-three antipodal rigidity, elimination of equatorial poles, full
+    support duality, Busemann potential properness, canonical equivariant sublevel centers, and
+    finite-shape spherical polyhedral broken-development circle envelopes without visual continuity
+    or Borel measurability of the chart coordinate map.
+status:
+  scope: >-
+    Seven compared declarations in standalone Mathlib-only RegistryChallenge.lean cover Theorems
+    1.1(1)-(2), 1.2(1)-(2) with both cocompact flat-rank specializations, and 1.3(1). Theorem
+    1.3(2)-(3) (including Propositions 4.1-4.3 and 4.5(1)-(3)) and Corollary 2.5(1)-(3) are proved
+    in the library and checked by scripts/check.sh, and are omitted from RegistryChallenge.lean.
+    No step of the paper is assumed; all classical and companion-paper inputs appear explicitly as
+    named hypotheses. RegistryChallenge.lean has seven open proofs for comparator verification; no
+    other file has open proofs. Not formalized: Examples 4.4 and 4.6 and Proposition 2.6.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: "Written with the help of AI."
+fidelity:
+  divergences: >-
+    Theorem 1.3(2) and (3)(a)-(d) (theorem_1_3_parts2_and_3, standalone theorem_1_3_part2 without V,
+    and individual Propositions 4.1-4.3 and 4.5(1)-(3)) are proved in
+    CatZeroRigidity/Paper/Theorem13.lean and listed in CLAIM_MAP.tsv, and are omitted from
+    RegistryChallenge.lean. Corollary 2.5(1)-(3) is proved in CatZeroRigidity/Paper/Theorem11.lean
+    and listed in CLAIM_MAP.tsv rather than compared separately. WHAT_TO_READ.md lists all
+    external-input structures and minor differences.
+alignment:
+  statements:
+  - source: "Theorem 1.1 (1)"
+    lean: CatZeroRigidity.theorem_1_1_part1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unrestricted arbitrary-rank strong Tits alternative for any subgroup H of a geometric CAT(0)
+      group Gamma on a proper complete CAT(0) space connected by a finite commensurated chain to a
+      convex-cocompact subgroup L, given Bal95VisibilityInput, AB98CapraceInput, TitsLinearInput,
+      WTA26CoreInput, WTA26CLSRecognitionInput, and MCF26ProductEngineInput.
+  - source: "Theorem 1.1 (2)"
+    lean: CatZeroRigidity.theorem_1_1_part2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Mixed-factor arbitrary-rank strong Tits alternative for any subgroup H of a group Gamma acting
+      geometrically on a proper complete CAT(0) space X, connected by a finite commensurated chain
+      to L <= Gamma acting cocompactly on a nonempty closed convex L-invariant unbounded set Y with
+      ProductSplittingData in which every factor where S.L_0 has no rank-one isometry has every Tits
+      component of Tits diameter >= pi admissible, with zero CLS26a/CLS26b or KL20 inputs, given Bal95VisibilityInput,
+      AB98CapraceInput, TitsLinearInput, WTA26CoreInput, and MCF26ProductEngineInput.
+  - source: "Theorem 1.2 (1)"
+    lean: CatZeroRigidity.theorem_1_2_part1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      For an isometric H-action on proper complete CAT(0) X, symmetric finitely supported generating
+      mu on H, minimal carrier V containing o of finite geometric Tits dimension with no fixed ideal
+      point, visually compact H-invariant pairwise antipodal K, and nonatomic mu-stationary Borel
+      probability lambda on K: nonnegative averaged Busemann drift, zero-drift Busemann vanishing
+      equivalence on V, exact L^2 half-line embedding, moving-cone embedding, and compact covering
+      dimension <= D - 1 (1 <= D) whenever the ambient cone has dimension <= D, given
+      BH99TitsCAT1Input, MCF26JungCenterInput, and HurewiczWallmanInput.
+  - source: "Theorem 1.2 (2)"
+    lean: CatZeroRigidity.theorem_1_2_part2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Under the setting of Theorem 1.2(1) with nonempty K having no finite H-orbit: either H
+      contains F_2, or else automatic orthogonality, uniform orbit-relative Busemann sublinearity,
+      mu-stationary measure existence, and half-line splitting with ambient-conditional compact
+      covering dimension drop hold (moving-sequence pi-convergence proved directly), given
+      BH99TitsCAT1Input, MCF26JungCenterInput, and HurewiczWallmanInput.
+  - source: "Theorem 1.2 (1), cocompact flat rank D"
+    lean: CatZeroRigidity.theorem_1_2_part1_cocompact_flatRank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Specialization of Theorem 1.2(1) to a proper complete CAT(0) space X with cocompact full
+      isometry group and flat rank <= D with o
+      in V, symmetric finitely supported generating mu on H, and zero-drift nonatomic mu-stationary
+      lambda on K, giving 1 <= D and moving-cone compact covering dimension <= D - 1 via internal
+      recentering and KleinerFlatRankInput.
+  - source: "Theorem 1.2 (2), cocompact flat rank D"
+    lean: CatZeroRigidity.theorem_1_2_part2_cocompact_flatRank
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Specialization of Theorem 1.2(2) to a proper complete CAT(0) space X with cocompact full
+      isometry group and flat rank <= D with o
+      in V, symmetric finitely supported generating mu on H, and nonempty K with no finite H-orbit:
+      either F_2 <= H or 1 <= D and moving-cone compact covering dimension <= D - 1 via internal
+      recentering and KleinerFlatRankInput.
+  - source: "Theorem 1.3 (1)"
+    lean: CatZeroRigidity.theorem_1_3_part1
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Compact antipodal-set strong Tits alternative for any subgroup H of a geometric CAT(0) group
+      Gamma on proper complete CAT(0) X of flat rank <= 3 preserving a nonempty visually compact
+      H-invariant pairwise antipodal set K, given BH99TitsCAT1Input, MCF26JungCenterInput,
+      HurewiczWallmanInput, KleinerFlatRankInput, AB98CapraceInput, STA26bNoFiniteOrbitRank3Input,
+      and MCF26LowRankCarrierInput.
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: "The statements in this entry were compared with the paper. Lean's kernel and lake comparator checked the proofs."
+acknowledgements: >-
+  Uses Mathlib v4.35.0 and CAT(0) geometry modules adapted from cslib_frontier (Apache-2.0).
