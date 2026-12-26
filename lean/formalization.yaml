@@ -49,11 +49,13 @@ project:
     of the theta_M-Tits spheres in C around q in M sharing no common full edge stratum or infinite
     full chartwise circle of radius in (0, pi), and a full-nu-measure subset S' of
     supp(nu) with finite tau-image and finite angular distance spectrum without assuming visual
-    continuity or visual-Borel measurability of tau. All external literature and companion-paper
-    inputs appear explicitly as named hypotheses (zero custom Lean axioms), together with a few
-    short standard interface steps of this paper's own proof packaged as explicit parameters rather
-    than proved in Lean: ProductReductionState.flatDim_le (flatDim i <= d_fac i on unbounded
-    factors of returned states in MCF26ProductEngineInput for Theorem 1.1(1)-(2) and Corollary
+    continuity or visual-Borel measurability of tau. The explicit mathematical hypotheses include
+    cited results and eight short steps of this paper. BH99TitsCAT1Input.piConvex_idealBoundary
+    takes pi-convexity of the ideal boundary of a closed convex subset as given. Under the specified
+    cocompactness and rank hypotheses KleinerFlatRankInput.geomTitsDim_finite assumes the
+    specialization to closed convex carriers. The remaining six steps are grouped in
+    ProductReductionState.flatDim_le (flatDim i <= d_fac i on unbounded
+    factors indexed by I_B in returned states in MCF26ProductEngineInput for Theorem 1.1(1)-(2) and Corollary
     2.5), the finite vertex-free development library (GalleryType, vertex_free_develop) and bounded
     distance-additive vertex subdivision (vertex_decomposition) in library-only
     MCF26FiniteShapePolyhedralInput (Theorem 1.3(3)(d) and Proposition 4.5, omitted from
@@ -226,10 +228,11 @@ status:
     1.1(1)-(2), 1.2(1)-(2) with both cocompact flat-rank specializations, and 1.3(1). Theorem
     1.3(2)-(3) (including Propositions 4.1-4.3 and 4.5(1)-(3)) and Corollary 2.5(1)-(3) are proved
     in the library and checked by scripts/check.sh, and are omitted from RegistryChallenge.lean.
-    All classical and companion-paper inputs appear explicitly as named hypotheses (zero custom
-    Lean axioms), together with a few short standard interface steps of this paper's own proof
-    packaged as explicit parameters rather than proved in Lean: ProductReductionState.flatDim_le
-    (flatDim i <= d_fac i on unbounded factors of returned states in MCF26ProductEngineInput for
+    The explicit inputs include cited results and eight short steps of this paper. Among them are
+    pi-convexity of the ideal boundary in BH99TitsCAT1Input.piConvex_idealBoundary,
+    the dimension bound for closed convex carriers in KleinerFlatRankInput.geomTitsDim_finite,
+    ProductReductionState.flatDim_le (flatDim i <= d_fac i on unbounded factors indexed by I_B
+    in returned states in MCF26ProductEngineInput for
     Theorem 1.1(1)-(2) and Corollary 2.5), the finite vertex-free development library
     (GalleryType, vertex_free_develop) and bounded distance-additive vertex subdivision
     (vertex_decomposition) in library-only MCF26FiniteShapePolyhedralInput (Theorem 1.3(3)(d) and
@@ -247,10 +250,11 @@ automation:
     tool_setup: "Written with the help of AI."
 fidelity:
   divergences: >-
-    Theorem 1.3(2) and (3)(a)-(d) (theorem_1_3_part2 and bundled theorem_1_3_parts2_and_3, both
-    decoupled from any assumed carrier V before the colon and calling Lemma 3.1 for minimal-carrier
-    existence, together with individual Propositions 4.1-4.3 and 4.5(1)-(3)) are proved in
-    CatZeroRigidity/Paper/Theorem13.lean and listed in CLAIM_MAP.tsv, and are omitted from
+    Theorem 1.3(2) and (3)(a)-(d), including the individual propositions, are proved in
+    CatZeroRigidity/Paper/Theorem13.lean and listed in CLAIM_MAP.tsv outside the comparison.
+    Neither theorem_1_3_part2 nor theorem_1_3_parts2_and_3 takes a carrier for H as an argument.
+    Only the bundle additionally derives carrier existence for H from Lemma 3.1. These declarations
+    are omitted from
     RegistryChallenge.lean. Corollary 2.5(1)-(3) is proved in CatZeroRigidity/Paper/Theorem11.lean
     and listed in CLAIM_MAP.tsv rather than compared separately. WHAT_TO_READ.md lists all
     external-input structures and minor differences.
@@ -263,7 +267,7 @@ alignment:
     note: >-
       Unrestricted arbitrary-rank strong Tits alternative for any subgroup H of a geometric CAT(0)
       group Gamma on a proper complete CAT(0) space connected by a finite commensurated chain to a
-      convex-cocompact subgroup L, given Bal95VisibilityInput, AB98CapraceInput, TitsLinearInput,
+      convex-cocompact subgroup L, given Bal95VisibilityInput for every proper complete CAT(0) space and basepoint, AB98CapraceInput, TitsLinearInput,
       WTA26CoreInput, WTA26CLSRecognitionInput, and MCF26ProductEngineInput.
   - source: "Theorem 1.1 (2)"
     lean: CatZeroRigidity.theorem_1_1_part2
@@ -285,7 +289,7 @@ alignment:
       mu on H, minimal carrier V containing o of finite geometric Tits dimension with no fixed ideal
       point, visually compact H-invariant pairwise antipodal K, and nonatomic mu-stationary Borel
       probability lambda on K: nonnegative averaged Busemann drift, zero-drift Busemann vanishing
-      equivalence on V, exact L^2 half-line embedding, moving-cone embedding, and compact covering
+      equivalence on V and, when drift vanishes, exact L^2 half-line embedding, moving-cone embedding, and compact covering
       dimension <= D - 1 (1 <= D) whenever the ambient cone has dimension <= D, given
       BH99TitsCAT1Input, MCF26JungCenterInput, and HurewiczWallmanInput.
   - source: "Theorem 1.2 (2)"
@@ -325,7 +329,7 @@ alignment:
     note: >-
       Compact antipodal-set strong Tits alternative for any subgroup H of a geometric CAT(0) group
       Gamma on proper complete CAT(0) X of flat rank <= 3 preserving a nonempty visually compact
-      H-invariant pairwise antipodal set K, given BH99TitsCAT1Input, MCF26JungCenterInput,
+      H-invariant pairwise antipodal set K, given BH99TitsCAT1Input, MCF26JungCenterInput for every subset V of X,
       HurewiczWallmanInput, KleinerFlatRankInput, AB98CapraceInput, STA26bNoFiniteOrbitRank3Input,
       and MCF26LowRankCarrierInput.
 review:
