@@ -32,9 +32,11 @@ project:
     CAT(0) group Gamma acting on a proper complete CAT(0) space X of flat rank at most 3, Part (1)
     proves the strong Tits alternative for any subgroup H preserving a nonempty visually compact
     H-invariant pairwise angularly antipodal boundary set, and for a finitely generated nonamenable
-    F_2-free subgroup H, symmetric finitely supported generating mu, minimal carrier V containing o,
-    and STA26RandomWalkData, Parts (2)-(3) eliminate equatorial poles (K_0 = empty) with strict
-    attained global angular circumradius gap rho_S > pi/2 in C and establish full support duality on
+    F_2-free subgroup H, symmetric finitely supported generating mu, and STA26RandomWalkData (without
+    assuming a carrier V), Part (2) eliminates equatorial poles (K_0 = empty) with strict attained
+    global angular circumradius gap rho_S > pi/2 in C and Lemma 3.1 establishes the existence of a
+    minimal closed geodesically convex H-invariant carrier V, and for every such minimal carrier V
+    containing o, Part (3) establishes full support duality on
     supp(nu), flat half-plane bounding for geodesic lines in V with both endpoints in supp(nu),
     1-Lipschitzness, geodesic convexity, exact Markov drift on V, asymptotic slope and uniform
     positive minimum slope on dV, properness, compact sublevels in V, and nonempty compact convex
@@ -48,7 +50,15 @@ project:
     full chartwise circle of radius in (0, pi), and a full-nu-measure subset S' of
     supp(nu) with finite tau-image and finite angular distance spectrum without assuming visual
     continuity or visual-Borel measurability of tau. All external literature and companion-paper
-    inputs appear explicitly as named hypotheses; no step of the paper is assumed.
+    inputs appear explicitly as named hypotheses (zero custom Lean axioms), together with a few
+    short standard interface steps of this paper's own proof packaged as explicit parameters rather
+    than proved in Lean: ProductReductionState.flatDim_le (flatDim i <= d_fac i on unbounded
+    factors of returned states in MCF26ProductEngineInput for Theorem 1.1(1)-(2) and Corollary
+    2.5), the finite vertex-free development library (GalleryType, vertex_free_develop) and bounded
+    distance-additive vertex subdivision (vertex_decomposition) in library-only
+    MCF26FiniteShapePolyhedralInput (Theorem 1.3(3)(d) and Proposition 4.5, omitted from
+    RegistryChallenge.lean), and one-line standard interface bridges in TitsLinearInput,
+    WTA26CLSRecognitionInput, and MCF26EquatorialPoleInput.
   authors: [Dave Goel]
   license: Apache-2.0
   responsible_maintainers: [Dave Goel]
@@ -216,9 +226,17 @@ status:
     1.1(1)-(2), 1.2(1)-(2) with both cocompact flat-rank specializations, and 1.3(1). Theorem
     1.3(2)-(3) (including Propositions 4.1-4.3 and 4.5(1)-(3)) and Corollary 2.5(1)-(3) are proved
     in the library and checked by scripts/check.sh, and are omitted from RegistryChallenge.lean.
-    No step of the paper is assumed; all classical and companion-paper inputs appear explicitly as
-    named hypotheses. RegistryChallenge.lean has seven open proofs for comparator verification; no
-    other file has open proofs. Not formalized: Examples 4.4 and 4.6 and Proposition 2.6.
+    All classical and companion-paper inputs appear explicitly as named hypotheses (zero custom
+    Lean axioms), together with a few short standard interface steps of this paper's own proof
+    packaged as explicit parameters rather than proved in Lean: ProductReductionState.flatDim_le
+    (flatDim i <= d_fac i on unbounded factors of returned states in MCF26ProductEngineInput for
+    Theorem 1.1(1)-(2) and Corollary 2.5), the finite vertex-free development library
+    (GalleryType, vertex_free_develop) and bounded distance-additive vertex subdivision
+    (vertex_decomposition) in library-only MCF26FiniteShapePolyhedralInput (Theorem 1.3(3)(d) and
+    Proposition 4.5), and one-line standard interface bridges in TitsLinearInput,
+    WTA26CLSRecognitionInput, and MCF26EquatorialPoleInput. RegistryChallenge.lean has seven open
+    proofs for comparator verification; no other file has open proofs. Not formalized: Examples 4.4
+    and 4.6 and Proposition 2.6.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: [propext, Classical.choice, Quot.sound]
@@ -229,8 +247,9 @@ automation:
     tool_setup: "Written with the help of AI."
 fidelity:
   divergences: >-
-    Theorem 1.3(2) and (3)(a)-(d) (theorem_1_3_parts2_and_3, standalone theorem_1_3_part2 without V,
-    and individual Propositions 4.1-4.3 and 4.5(1)-(3)) are proved in
+    Theorem 1.3(2) and (3)(a)-(d) (theorem_1_3_part2 and bundled theorem_1_3_parts2_and_3, both
+    decoupled from any assumed carrier V before the colon and calling Lemma 3.1 for minimal-carrier
+    existence, together with individual Propositions 4.1-4.3 and 4.5(1)-(3)) are proved in
     CatZeroRigidity/Paper/Theorem13.lean and listed in CLAIM_MAP.tsv, and are omitted from
     RegistryChallenge.lean. Corollary 2.5(1)-(3) is proved in CatZeroRigidity/Paper/Theorem11.lean
     and listed in CLAIM_MAP.tsv rather than compared separately. WHAT_TO_READ.md lists all
